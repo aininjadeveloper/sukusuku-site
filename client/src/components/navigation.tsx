@@ -30,61 +30,61 @@ export default function Navigation() {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          {/* Premium Logo */}
-          <div className="flex-shrink-0 flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-suku-red to-red-600 rounded-xl flex items-center justify-center premium-glow">
-              <span className="text-white font-bold text-lg">S</span>
+        <div className="flex justify-between items-center h-16">
+          {/* Clean Logo */}
+          <div className="flex-shrink-0 flex items-center space-x-2">
+            <div className="w-8 h-8 bg-suku-red rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-sm">S</span>
             </div>
             <button 
               onClick={() => scrollToSection("home")}
-              className="text-2xl font-bold text-suku-text-primary hover:text-suku-red transition-colors duration-300 tracking-tight"
+              className="text-xl font-bold text-white hover:text-suku-red transition-colors duration-200"
             >
               SukuSuku.ai
             </button>
           </div>
 
-          {/* Premium Desktop Navigation */}
+          {/* Clean Desktop Navigation */}
           <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-10">
+            <div className="ml-10 flex items-baseline space-x-8">
               <button 
                 onClick={() => scrollToSection("home")}
-                className="text-suku-text-secondary hover:text-suku-red transition-all duration-300 font-medium text-lg tracking-wide hover:scale-105"
+                className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
               >
                 Home
               </button>
               <button 
                 onClick={() => scrollToSection("about")}
-                className="text-suku-text-secondary hover:text-suku-red transition-all duration-300 font-medium text-lg tracking-wide hover:scale-105"
+                className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
               >
                 About
               </button>
               <button 
                 onClick={() => scrollToSection("features")}
-                className="text-suku-text-secondary hover:text-suku-red transition-all duration-300 font-medium text-lg tracking-wide hover:scale-105"
+                className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
               >
                 Features
               </button>
               <button 
                 onClick={() => scrollToSection("use-cases")}
-                className="text-suku-text-secondary hover:text-suku-red transition-all duration-300 font-medium text-lg tracking-wide hover:scale-105"
+                className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
               >
                 Use Cases
               </button>
               <button 
                 onClick={() => scrollToSection("contact")}
-                className="text-suku-text-secondary hover:text-suku-red transition-all duration-300 font-medium text-lg tracking-wide hover:scale-105"
+                className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
               >
                 Contact
               </button>
             </div>
           </div>
 
-          {/* Premium CTA Button */}
+          {/* Clean CTA Button */}
           <div className="hidden md:block">
             <Button 
               onClick={() => scrollToSection("penora")}
-              className="bg-suku-red hover:bg-suku-red/90 text-white px-8 py-3 rounded-2xl font-medium text-lg transition-all duration-300 premium-glow-hover"
+              className="bg-suku-red hover:bg-red-600 text-white px-6 py-2 rounded-full font-medium transition-all duration-200"
             >
               Try Penora
             </Button>

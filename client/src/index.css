@@ -25,21 +25,21 @@
   --ring: hsl(359, 100%, 50%);
   --radius: 0.75rem;
   
-  /* High Contrast Minimalist Color Palette */
-  --suku-red: hsl(359, 100%, 55%);
-  --suku-red-muted: hsl(359, 90%, 45%);
+  /* Clean Minimalist Color Palette */
+  --suku-red: hsl(0, 100%, 60%);
+  --suku-red-muted: hsl(0, 85%, 50%);
   --suku-white: hsl(0, 0%, 100%);
-  --suku-black: hsl(0, 0%, 8%);
-  --suku-gray: hsl(0, 0%, 18%);
-  --suku-dark: hsl(0, 0%, 8%);
-  --suku-surface: hsl(0, 0%, 12%);
-  --suku-surface-light: hsl(0, 0%, 16%);
-  --suku-surface-elevated: hsl(0, 0%, 20%);
-  --suku-border: hsl(0, 0%, 30%);
-  --suku-border-light: hsl(0, 0%, 35%);
-  --suku-text-primary: hsl(0, 0%, 100%);
-  --suku-text-secondary: hsl(0, 0%, 90%);
-  --suku-text-muted: hsl(0, 0%, 75%);
+  --suku-black: hsl(220, 13%, 9%);
+  --suku-gray: hsl(220, 10%, 15%);
+  --suku-dark: hsl(220, 13%, 9%);
+  --suku-surface: hsl(220, 10%, 15%);
+  --suku-surface-light: hsl(220, 8%, 20%);
+  --suku-surface-elevated: hsl(220, 6%, 25%);
+  --suku-border: hsl(220, 8%, 25%);
+  --suku-border-light: hsl(220, 6%, 30%);
+  --suku-text-primary: hsl(0, 0%, 98%);
+  --suku-text-secondary: hsl(0, 0%, 85%);
+  --suku-text-muted: hsl(0, 0%, 70%);
 }
 
 .dark {

@@ -22,14 +22,14 @@ export default function Hero() {
           <span className="text-sm font-medium text-suku-text-secondary tracking-wide">FROM SCRIPT TO SCREEN. WITH AI.</span>
         </div>
 
-        <h1 className="text-6xl sm:text-7xl lg:text-8xl font-bold text-white mb-12 leading-[0.9]">
+        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight">
           Unleash the Future of{" "}
           <span className="text-suku-red">
             Creativity
           </span>
         </h1>
         
-        <p className="text-2xl text-gray-200 mb-16 max-w-4xl mx-auto leading-relaxed">
+        <p className="text-xl text-gray-300 mb-12 max-w-3xl mx-auto leading-relaxed">
           An AI-powered creative production platform for filmmakers, authors, and storytellers. 
           Transform your imagination into reality — from first idea to final delivery.
         </p>
