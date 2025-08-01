@@ -3,6 +3,7 @@ import Hero from "@/components/hero";
 import About from "@/components/about";
 import Features from "@/components/features";
 import Penora from "@/components/penora";
+import PenoraWriter from "@/components/penora-writer";
 import UseCases from "@/components/use-cases";
 import OurCreation from "@/components/our-creation";
 import Contact from "@/components/contact";
@@ -17,6 +18,7 @@ export default function Home() {
         <About />
         <Features />
         <Penora />
+        <PenoraWriter />
         <UseCases />
         <OurCreation />
         <Contact />

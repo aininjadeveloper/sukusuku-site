@@ -69,6 +69,12 @@ export default function Navigation() {
                 Features
               </button>
               <button 
+                onClick={() => scrollToSection("penora-writer")}
+                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
+              >
+                Try PenoraWriter
+              </button>
+              <button 
                 onClick={() => scrollToSection("use-cases")}
                 className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >

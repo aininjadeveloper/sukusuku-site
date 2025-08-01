@@ -84,13 +84,22 @@ export default function Penora() {
                   ))}
                 </div>
 
-                <Button 
-                  onClick={() => scrollToSection("contact")}
-                  className="bg-suku-red text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center group"
-                >
-                  Start Writing with Penora
-                  <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
-                </Button>
+                <div className="flex flex-col sm:flex-row gap-4">
+                  <Button 
+                    onClick={() => scrollToSection("penora-writer")}
+                    className="bg-suku-red text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center group"
+                  >
+                    Try PenoraWriter
+                    <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
+                  </Button>
+                  <Button 
+                    onClick={() => scrollToSection("contact")}
+                    variant="outline"
+                    className="px-8 py-4 rounded-full text-lg font-semibold border-2 border-suku-red text-suku-red hover:bg-suku-red hover:text-white transition-all duration-200"
+                  >
+                    Get Full Access
+                  </Button>
+                </div>
               </div>
 
               {/* Right Side - Visual */}
