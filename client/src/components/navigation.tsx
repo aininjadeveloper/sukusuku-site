@@ -26,65 +26,65 @@ export default function Navigation() {
   return (
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-suku-dark/95 backdrop-blur-xl border-b border-suku-border shadow-xl" : "bg-suku-dark/90 backdrop-blur-xl"
+        isScrolled ? "bg-suku-dark/98 backdrop-blur-xl border-b border-suku-red/20 shadow-2xl shadow-red-500/10" : "bg-suku-dark/95 backdrop-blur-xl"
       }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Clean Logo */}
-          <div className="flex-shrink-0 flex items-center space-x-2">
-            <div className="w-8 h-8 bg-suku-red rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">S</span>
+        <div className="flex justify-between items-center h-18">
+          {/* Superior Logo */}
+          <div className="flex-shrink-0 flex items-center space-x-3">
+            <div className="w-10 h-10 bg-gradient-to-br from-suku-red to-red-600 rounded-xl flex items-center justify-center shadow-lg shadow-red-500/30">
+              <span className="text-white font-black text-lg">S</span>
             </div>
             <button 
               onClick={() => scrollToSection("home")}
-              className="text-xl font-bold text-white hover:text-suku-red transition-colors duration-200"
+              className="text-2xl font-black text-white hover:text-suku-red transition-colors duration-300"
             >
               SukuSuku.ai
             </button>
           </div>
 
-          {/* Clean Desktop Navigation */}
+          {/* Superior Desktop Navigation */}
           <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-8">
+            <div className="ml-10 flex items-baseline space-x-10">
               <button 
                 onClick={() => scrollToSection("home")}
-                className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
+                className="text-gray-300 hover:text-white hover:text-suku-red transition-colors duration-300 font-semibold text-lg"
               >
                 Home
               </button>
               <button 
                 onClick={() => scrollToSection("about")}
-                className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
+                className="text-gray-300 hover:text-white hover:text-suku-red transition-colors duration-300 font-semibold text-lg"
               >
                 About
               </button>
               <button 
                 onClick={() => scrollToSection("features")}
-                className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
+                className="text-gray-300 hover:text-white hover:text-suku-red transition-colors duration-300 font-semibold text-lg"
               >
                 Features
               </button>
               <button 
                 onClick={() => scrollToSection("use-cases")}
-                className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
+                className="text-gray-300 hover:text-white hover:text-suku-red transition-colors duration-300 font-semibold text-lg"
               >
                 Use Cases
               </button>
               <button 
                 onClick={() => scrollToSection("contact")}
-                className="text-gray-300 hover:text-white transition-colors duration-200 font-medium"
+                className="text-gray-300 hover:text-white hover:text-suku-red transition-colors duration-300 font-semibold text-lg"
               >
                 Contact
               </button>
             </div>
           </div>
 
-          {/* Clean CTA Button */}
+          {/* Superior CTA Button */}
           <div className="hidden md:block">
             <Button 
               onClick={() => scrollToSection("penora")}
-              className="bg-suku-red hover:bg-red-600 text-white px-6 py-2 rounded-full font-medium transition-all duration-200"
+              className="bg-gradient-to-r from-suku-red to-red-500 hover:from-red-500 hover:to-red-600 text-white px-8 py-3 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg shadow-red-500/30 hover:shadow-red-500/50"
             >
               Try Penora
             </Button>
