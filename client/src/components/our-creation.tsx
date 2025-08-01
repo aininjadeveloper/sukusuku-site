@@ -12,13 +12,13 @@ export default function OurCreation() {
   };
 
   return (
-    <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+    <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 bg-suku-dark">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-suku-black mb-8">
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-8">
             About <span className="text-suku-red">SukuSuku.ai</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
             SukuSuku.ai is an AI-powered creative production platform developed by <strong>Ai Masters World</strong>, 
             a Bangalore-based technology company. Built for storytellers, filmmakers, and authors, we make it possible 
             to bring ideas to life — through scripts, stories, music, voiceovers, visuals, and more.

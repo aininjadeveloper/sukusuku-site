@@ -32,25 +32,25 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 bg-gray-50">
+    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 bg-suku-surface">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-20">
-          <h2 className="text-4xl sm:text-5xl font-bold text-suku-black mb-6">
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
             Get in <span className="text-suku-red">Touch</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
             Ready to transform your creative process? We'd love to hear from you and help bring your vision to life.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form */}
-          <Card className="bg-white rounded-3xl border-0 shadow-lg">
+          <Card className="bg-suku-surface-light rounded-3xl border border-suku-border shadow-lg">
             <CardContent className="p-8 lg:p-10">
-              <h3 className="text-2xl font-bold text-suku-black mb-6">Send us a message</h3>
+              <h3 className="text-2xl font-bold text-white mb-6">Send us a message</h3>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
-                  <Label htmlFor="name" className="block text-sm font-medium text-suku-black mb-2">
+                  <Label htmlFor="name" className="block text-sm font-medium text-white mb-2">
                     Full Name
                   </Label>
                   <Input
@@ -60,12 +60,12 @@ export default function Contact() {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
+                    className="w-full px-4 py-3 bg-suku-surface border border-suku-border text-white rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all duration-200"
                     placeholder="Your full name"
                   />
                 </div>
                 <div>
-                  <Label htmlFor="email" className="block text-sm font-medium text-suku-black mb-2">
+                  <Label htmlFor="email" className="block text-sm font-medium text-white mb-2">
                     Email Address
                   </Label>
                   <Input
@@ -75,12 +75,12 @@ export default function Contact() {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
+                    className="w-full px-4 py-3 bg-suku-surface border border-suku-border text-white rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all duration-200"
                     placeholder="your.email@example.com"
                   />
                 </div>
                 <div>
-                  <Label htmlFor="message" className="block text-sm font-medium text-suku-black mb-2">
+                  <Label htmlFor="message" className="block text-sm font-medium text-white mb-2">
                     Message
                   </Label>
                   <Textarea
@@ -90,7 +90,7 @@ export default function Contact() {
                     required
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 resize-none"
+                    className="w-full px-4 py-3 bg-suku-surface border border-suku-border text-white rounded-xl focus:ring-2 focus:ring-red-500 focus:border-red-500 transition-all duration-200 resize-none"
                     placeholder="Tell us about your project, ideas, or how we can help you..."
                   />
                 </div>
@@ -107,8 +107,8 @@ export default function Contact() {
           {/* Contact Info */}
           <div className="space-y-8">
             <div>
-              <h3 className="text-3xl font-bold text-suku-black mb-6">Let's Create Together</h3>
-              <p className="text-lg text-gray-600 leading-relaxed mb-8">
+              <h3 className="text-3xl font-bold text-white mb-6">Let's Create Together</h3>
+              <p className="text-lg text-gray-300 leading-relaxed mb-8">
                 Whether you're an individual creator or part of a large organization, we're here to help you 
                 unlock the full potential of AI-powered creativity. Join thousands of creators who are already 
                 transforming their ideas into reality.
@@ -116,14 +116,14 @@ export default function Contact() {
             </div>
 
             <div className="space-y-6">
-              <Card className="bg-white rounded-2xl border-0 shadow-sm">
+              <Card className="bg-suku-surface-light rounded-2xl border border-suku-border shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-red-900/20 border border-red-500/30 rounded-xl flex items-center justify-center">
                       <Mail className="w-6 h-6 text-suku-red" />
                     </div>
                     <div>
-                      <div className="font-semibold text-suku-black mb-1">Email Us</div>
+                      <div className="font-semibold text-white mb-1">Email Us</div>
                       <a
                         href="mailto:hello@sukusuku.ai"
                         className="text-suku-red hover:text-red-700 transition-colors duration-200 font-medium"
@@ -135,17 +135,17 @@ export default function Contact() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white rounded-2xl border-0 shadow-sm">
+              <Card className="bg-suku-surface-light rounded-2xl border border-suku-border shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-red-900/20 border border-red-500/30 rounded-xl flex items-center justify-center">
                       <Phone className="w-6 h-6 text-suku-red" />
                     </div>
                     <div>
-                      <div className="font-semibold text-suku-black mb-1">Call Us</div>
+                      <div className="font-semibold text-white mb-1">Call Us</div>
                       <a
                         href="tel:+917869276001"
-                        className="text-suku-red hover:text-red-700 transition-colors duration-200 font-medium"
+                        className="text-suku-red hover:text-red-400 transition-colors duration-200 font-medium"
                       >
                         +91 786 927 6001
                       </a>
@@ -154,43 +154,43 @@ export default function Contact() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-white rounded-2xl border-0 shadow-sm">
+              <Card className="bg-suku-surface-light rounded-2xl border border-suku-border shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-red-900/20 border border-red-500/30 rounded-xl flex items-center justify-center">
                       <MapPin className="w-6 h-6 text-suku-red" />
                     </div>
                     <div>
-                      <div className="font-semibold text-suku-black mb-1">Visit Us</div>
-                      <div className="text-gray-600">Bengaluru, Karnataka, India</div>
+                      <div className="font-semibold text-white mb-1">Visit Us</div>
+                      <div className="text-gray-300">Bengaluru, Karnataka, India</div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-white rounded-2xl border-0 shadow-sm">
+              <Card className="bg-suku-surface-light rounded-2xl border border-suku-border shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-red-900/20 border border-red-500/30 rounded-xl flex items-center justify-center">
                       <Zap className="w-6 h-6 text-suku-red" />
                     </div>
                     <div>
-                      <div className="font-semibold text-suku-black mb-1">Response Time</div>
-                      <div className="text-gray-600">Within 24 hours</div>
+                      <div className="font-semibold text-white mb-1">Response Time</div>
+                      <div className="text-gray-300">Within 24 hours</div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              <Card className="bg-white rounded-2xl border-0 shadow-sm">
+              <Card className="bg-suku-surface-light rounded-2xl border border-suku-border shadow-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-red-900/20 border border-red-500/30 rounded-xl flex items-center justify-center">
                       <Globe className="w-6 h-6 text-suku-red" />
                     </div>
                     <div>
-                      <div className="font-semibold text-suku-black mb-1">Global Reach</div>
-                      <div className="text-gray-600">Worldwide support available</div>
+                      <div className="font-semibold text-white mb-1">Global Reach</div>
+                      <div className="text-gray-300">Worldwide support available</div>
                     </div>
                   </div>
                 </CardContent>

@@ -3,33 +3,38 @@
 @tailwind utilities;
 
 :root {
-  --background: hsl(0, 0%, 100%);
-  --foreground: hsl(0, 0%, 0%);
-  --muted: hsl(60, 4.8%, 95.9%);
-  --muted-foreground: hsl(25, 5.3%, 44.7%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(0, 0%, 0%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(0, 0%, 0%);
-  --border: hsl(20, 5.9%, 90%);
-  --input: hsl(20, 5.9%, 90%);
-  --primary: hsl(0, 95%, 48%);
+  /* Dark theme by default for premium feel */
+  --background: hsl(0, 0%, 6%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(0, 0%, 15%);
+  --muted-foreground: hsl(0, 0%, 65%);
+  --popover: hsl(0, 0%, 8%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(0, 0%, 8%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(0, 0%, 18%);
+  --input: hsl(0, 0%, 18%);
+  --primary: hsl(359, 100%, 48%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(0, 0%, 96%);
-  --secondary-foreground: hsl(0, 0%, 11%);
-  --accent: hsl(0, 0%, 96%);
-  --accent-foreground: hsl(0, 0%, 11%);
+  --secondary: hsl(0, 0%, 15%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(0, 0%, 15%);
+  --accent-foreground: hsl(0, 0%, 98%);
   --destructive: hsl(0, 84.2%, 60.2%);
-  --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(0, 0%, 0%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(359, 100%, 48%);
   --radius: 0.5rem;
   
-  /* SukuSuku.ai Brand Colors */
+  /* SukuSuku.ai Premium Dark Theme Colors */
   --suku-red: hsl(359, 100%, 48%);
-  --suku-white: hsl(0, 0%, 100%);
-  --suku-black: hsl(0, 0%, 0%);
-  --suku-gray: hsl(220, 9%, 96%);
-  --suku-dark: hsl(220, 9%, 11%);
+  --suku-white: hsl(0, 0%, 98%);
+  --suku-black: hsl(0, 0%, 98%);
+  --suku-gray: hsl(0, 0%, 15%);
+  --suku-dark: hsl(0, 0%, 6%);
+  --suku-surface: hsl(0, 0%, 8%);
+  --suku-surface-light: hsl(0, 0%, 12%);
+  --suku-border: hsl(0, 0%, 18%);
+  --suku-text-muted: hsl(0, 0%, 65%);
 }
 
 .dark {

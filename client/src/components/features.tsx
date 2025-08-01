@@ -42,13 +42,13 @@ export default function Features() {
   ];
 
   return (
-    <section id="features" className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+    <section id="features" className="py-24 px-4 sm:px-6 lg:px-8 bg-suku-surface">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-20">
-          <h2 className="text-4xl sm:text-5xl font-bold text-suku-black mb-6">
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
             AI-Powered <span className="text-suku-red">Creative Suite</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
             Everything you need to bring your creative vision to life, powered by cutting-edge artificial intelligence. 
             All tools use commercial-safe, open-source AI models — so you retain full ownership of your work.
           </p>
@@ -58,16 +58,16 @@ export default function Features() {
           {features.map((feature, index) => (
             <Card 
               key={index} 
-              className="group bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-red-100 transform hover:-translate-y-1"
+              className="group bg-suku-surface-light rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-suku-border hover:border-red-500/50 transform hover:-translate-y-1 shadow-glow"
             >
               <CardContent className="p-8">
-                <div className="w-16 h-16 bg-red-50 rounded-xl flex items-center justify-center mb-6 group-hover:bg-red-100 transition-colors duration-300 group-hover:scale-110 transform">
+                <div className="w-16 h-16 bg-red-900/20 border border-red-500/30 rounded-xl flex items-center justify-center mb-6 group-hover:bg-red-900/30 transition-colors duration-300 group-hover:scale-110 transform">
                   {feature.icon}
                 </div>
-                <h3 className="text-2xl font-semibold text-suku-black mb-4 group-hover:text-suku-red transition-colors duration-300">
+                <h3 className="text-2xl font-semibold text-white mb-4 group-hover:text-suku-red transition-colors duration-300">
                   {feature.title}
                 </h3>
-                <p className="text-gray-600 leading-relaxed mb-4">
+                <p className="text-gray-300 leading-relaxed mb-4">
                   {feature.description}
                 </p>
                 <div className="text-sm text-suku-red font-medium">
