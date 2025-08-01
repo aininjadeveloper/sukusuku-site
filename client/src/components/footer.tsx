@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Globe, FileText, Settings, Mail, Heart } from "lucide-react";
+import { Globe, FileText, Settings, Mail, Heart, Shield, CreditCard, Cookie, HelpCircle } from "lucide-react";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -70,24 +71,28 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3">
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors duration-200">
+                <Link href="/terms-conditions" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center">
+                  <FileText className="w-4 h-4 mr-2" />
                   Terms & Conditions
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors duration-200">
+                <Link href="/privacy-policy" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center">
+                  <Shield className="w-4 h-4 mr-2" />
                   Privacy Policy
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors duration-200">
-                  Cookies Policy
-                </a>
+                <Link href="/disclaimer" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center">
+                  <Settings className="w-4 h-4 mr-2" />
+                  Disclaimer
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors duration-200">
-                  Security Statement
-                </a>
+                <Link href="/refund-policy" className="text-gray-300 hover:text-white transition-colors duration-200 flex items-center">
+                  <CreditCard className="w-4 h-4 mr-2" />
+                  Refund Policy
+                </Link>
               </li>
             </ul>
           </div>
