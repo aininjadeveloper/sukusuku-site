@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Logo from "@/components/logo";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -38,18 +39,13 @@ export default function Navigation() {
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
-          {/* Apple-style Logo */}
-          <div className="flex-shrink-0 flex items-center space-x-3">
-            <div className="w-8 h-8 bg-suku-red rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-sm">S</span>
-            </div>
-            <button 
-              onClick={() => scrollToSection("home")}
-              className="text-xl font-bold text-white hover:text-suku-red transition-colors duration-200"
-            >
-              SukuSuku<span className="text-suku-red">.</span>ai
-            </button>
-          </div>
+          {/* Logo */}
+          <button 
+            onClick={() => scrollToSection("home")}
+            className="flex-shrink-0 hover:opacity-80 transition-opacity duration-200"
+          >
+            <Logo size="sm" />
+          </button>
 
           {/* Apple-style Desktop Navigation */}
           <div className="hidden md:block">

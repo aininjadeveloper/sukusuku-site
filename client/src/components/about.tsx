@@ -38,10 +38,10 @@ export default function About() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-            About <span className="text-suku-red">SukuSuku.ai</span>
+            About <span className="text-suku-red">sukusuku.ai</span>
           </h2>
           <p className="text-lg text-suku-text-secondary max-w-3xl mx-auto leading-relaxed">
-            Born from the vision of AI Masters World in Bengaluru, SukuSuku.ai is revolutionizing the creative industry 
+            Born from the vision of AI Masters World in Bengaluru, sukusuku.ai is revolutionizing the creative industry 
             by making professional content creation accessible to everyone through the power of artificial intelligence.
           </p>
         </div>
@@ -118,7 +118,7 @@ export default function About() {
           <h3 className="text-2xl font-bold text-white mb-4">AI Masters World</h3>
           <p className="text-suku-text-secondary mb-6 max-w-2xl mx-auto leading-relaxed">
             Based in the technology hub of Bengaluru, Karnataka, India, AI Masters World is dedicated to creating 
-            innovative AI solutions that empower creativity and transform industries. SukuSuku.ai represents our 
+            innovative AI solutions that empower creativity and transform industries. sukusuku.ai represents our 
             commitment to making advanced AI technology accessible and practical for creative professionals worldwide.
           </p>
           <div className="flex justify-center items-center space-x-2 text-suku-text-muted">

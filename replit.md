@@ -1,8 +1,8 @@
-# SukuSuku.ai - AI-Powered Creative Platform
+# sukusuku.ai - AI-Powered Creative Platform
 
 ## Overview
 
-SukuSuku.ai is a modern, minimalistic AI-powered creative platform designed for filmmakers, writers, creators, and educators. The application features a professional Apple-style design with a clean interface showcasing the platform's flagship product "Penora" - an AI creative suite that offers script writing, music generation, video editing, and visual design capabilities. The project is built as a full-stack web application with a React frontend and Express backend, featuring a marketing landing page with smooth navigation and responsive design.
+sukusuku.ai is a modern, minimalistic AI-powered creative platform designed for filmmakers, writers, creators, and educators. The application features a professional Apple-style design with a clean interface showcasing the platform's flagship product "Penora" - an AI creative suite that offers script writing, music generation, video editing, and visual design capabilities. The project is built as a full-stack web application with a React frontend and Express backend, featuring a marketing landing page with smooth navigation and responsive design.
 
 ## User Preferences
 
@@ -13,7 +13,8 @@ Preferred communication style: Simple, everyday language.
 ### Frontend Architecture
 - **Framework**: React 18 with TypeScript using Vite as the build tool
 - **UI Library**: Comprehensive shadcn/ui component system with Radix UI primitives
-- **Styling**: Tailwind CSS with custom SukuSuku.ai brand colors (red #F40009, white, black)
+- **Styling**: Tailwind CSS with custom sukusuku.ai brand colors (red #F40009, white, black)
+- **Logo**: Custom SVG logo featuring AI neural network design with creative spark elements
 - **Routing**: Wouter for lightweight client-side routing
 - **State Management**: TanStack Query (React Query) for server state management
 - **Design System**: Modular component architecture with consistent theming and responsive design
