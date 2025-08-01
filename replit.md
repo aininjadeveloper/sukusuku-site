@@ -1,0 +1,45 @@
+# SukuSuku.ai - AI-Powered Creative Platform
+
+## Overview
+
+SukuSuku.ai is a modern, minimalistic AI-powered creative platform designed for filmmakers, writers, creators, and educators. The application features a professional Apple-style design with a clean interface showcasing the platform's flagship product "Penora" - an AI creative suite that offers script writing, music generation, video editing, and visual design capabilities. The project is built as a full-stack web application with a React frontend and Express backend, featuring a marketing landing page with smooth navigation and responsive design.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript using Vite as the build tool
+- **UI Library**: Comprehensive shadcn/ui component system with Radix UI primitives
+- **Styling**: Tailwind CSS with custom SukuSuku.ai brand colors (red #F40009, white, black)
+- **Routing**: Wouter for lightweight client-side routing
+- **State Management**: TanStack Query (React Query) for server state management
+- **Design System**: Modular component architecture with consistent theming and responsive design
+
+### Backend Architecture
+- **Runtime**: Node.js with TypeScript and ES modules
+- **Framework**: Express.js with middleware for JSON parsing, URL encoding, and request logging
+- **Build System**: esbuild for server bundling and Vite for client bundling
+- **Development**: Hot module replacement and error overlay for development experience
+- **Storage Interface**: Abstracted storage layer with in-memory implementation for user management
+
+### Data Storage Solutions
+- **Database**: PostgreSQL with Drizzle ORM for type-safe database operations
+- **Schema Management**: Centralized schema definitions in shared directory with Zod validation
+- **Migrations**: Drizzle Kit for database migrations and schema management
+- **Session Storage**: PostgreSQL-based session storage using connect-pg-simple
+
+### Authentication and Authorization
+- **User Schema**: Basic user model with username/password authentication
+- **Session Management**: Express session handling with PostgreSQL storage backend
+- **Validation**: Zod schemas for request/response validation and type safety
+
+### External Dependencies
+- **Database Provider**: Neon Database (serverless PostgreSQL)
+- **UI Components**: Radix UI for accessible, headless components
+- **Icons**: Lucide React for consistent iconography
+- **Forms**: React Hook Form with Hookform Resolvers for form validation
+- **Date Handling**: date-fns for date manipulation and formatting
+- **Development Tools**: Replit-specific plugins for development environment integration
