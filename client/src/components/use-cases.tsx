@@ -42,13 +42,13 @@ export default function UseCases() {
   ];
 
   return (
-    <section id="use-cases" className="py-24 px-4 sm:px-6 lg:px-8 bg-suku-dark">
+    <section id="use-cases" className="py-32 px-4 sm:px-6 lg:px-8 bg-suku-dark">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-20">
-          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-            Who Can Use <span className="text-suku-red">SukuSuku.ai?</span>
+        <div className="text-center mb-24">
+          <h2 className="text-5xl sm:text-6xl font-bold text-suku-text-primary mb-8 text-shadow-premium">
+            Who Can Use <span className="gradient-text">SukuSuku.ai?</span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-suku-text-secondary max-w-4xl mx-auto leading-relaxed font-light">
             Our platform empowers creators across industries to transform their ideas into reality. 
             From students and independent writers to full-scale studios — we support all storytellers.
           </p>
@@ -58,19 +58,19 @@ export default function UseCases() {
           {useCases.map((useCase, index) => (
             <Card 
               key={index} 
-              className="group bg-suku-surface-light rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-suku-border hover:border-red-500/50 transform hover:-translate-y-2 shadow-glow"
+              className="group premium-card premium-glow-hover transition-all duration-500 transform hover:-translate-y-2"
             >
-              <CardContent className="p-8">
-                <div className="w-16 h-16 bg-red-900/20 border border-red-500/30 rounded-xl flex items-center justify-center mb-6 group-hover:bg-red-900/30 transition-colors duration-300 group-hover:scale-110 transform">
+              <CardContent className="p-10">
+                <div className="w-20 h-20 bg-suku-surface border border-suku-border-light rounded-2xl flex items-center justify-center mb-8 group-hover:border-suku-red group-hover:bg-suku-red/5 transition-all duration-300 group-hover:scale-110 transform">
                   {useCase.icon}
                 </div>
-                <h3 className="text-xl font-semibold text-white mb-3 group-hover:text-suku-red transition-colors duration-300">
+                <h3 className="text-xl font-semibold text-suku-text-primary mb-6 group-hover:text-suku-red transition-colors duration-300">
                   {useCase.title}
                 </h3>
-                <p className="text-gray-300 leading-relaxed mb-4">
+                <p className="text-suku-text-secondary leading-relaxed mb-6 font-light">
                   {useCase.description}
                 </p>
-                <div className="text-sm text-suku-red font-medium">
+                <div className="text-sm text-suku-red font-medium tracking-wide">
                   {useCase.benefits}
                 </div>
               </CardContent>
@@ -79,29 +79,29 @@ export default function UseCases() {
         </div>
 
         {/* Core Values Section */}
-        <div className="mt-20 bg-suku-surface-light rounded-3xl p-8 lg:p-12 shadow-lg border border-suku-border">
-          <h3 className="text-3xl font-bold text-white text-center mb-12">Our Core Values</h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-12 h-12 bg-suku-red rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold">🎨</span>
+        <div className="mt-24 premium-card p-12 lg:p-16 premium-glow">
+          <h3 className="text-4xl font-bold text-suku-text-primary text-center mb-16 text-shadow-premium">Our Core Values</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+            <div className="text-center group">
+              <div className="w-16 h-16 bg-suku-red/10 border border-suku-red/30 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-suku-red/20 transition-all duration-300">
+                <span className="text-suku-red text-xl font-bold">🎨</span>
               </div>
-              <h4 className="font-semibold text-white mb-2">Creativity Without Limits</h4>
-              <p className="text-gray-300 text-sm">Everyone deserves the freedom to create — no matter their background or skill</p>
+              <h4 className="font-semibold text-suku-text-primary mb-4 text-lg">Creativity Without Limits</h4>
+              <p className="text-suku-text-secondary font-light">Everyone deserves the freedom to create — no matter their background or skill</p>
             </div>
-            <div className="text-center">
-              <div className="w-12 h-12 bg-suku-red rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold">⚡</span>
+            <div className="text-center group">
+              <div className="w-16 h-16 bg-suku-red/10 border border-suku-red/30 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-suku-red/20 transition-all duration-300">
+                <span className="text-suku-red text-xl font-bold">⚡</span>
               </div>
-              <h4 className="font-semibold text-white mb-2">Empowerment Through Simplicity</h4>
-              <p className="text-gray-300 text-sm">We build tools that are easy to use, yet powerful enough to create magic</p>
+              <h4 className="font-semibold text-suku-text-primary mb-4 text-lg">Empowerment Through Simplicity</h4>
+              <p className="text-suku-text-secondary font-light">We build tools that are easy to use, yet powerful enough to create magic</p>
             </div>
-            <div className="text-center">
-              <div className="w-12 h-12 bg-suku-red rounded-full flex items-center justify-center mx-auto mb-4">
-                <span className="text-white font-bold">🤝</span>
+            <div className="text-center group">
+              <div className="w-16 h-16 bg-suku-red/10 border border-suku-red/30 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:bg-suku-red/20 transition-all duration-300">
+                <span className="text-suku-red text-xl font-bold">🤝</span>
               </div>
-              <h4 className="font-semibold text-white mb-2">Inclusivity in Storytelling</h4>
-              <p className="text-gray-300 text-sm">From indie writers to visionary directors — we support all storytellers</p>
+              <h4 className="font-semibold text-suku-text-primary mb-4 text-lg">Inclusivity in Storytelling</h4>
+              <p className="text-suku-text-secondary font-light">From indie writers to visionary directors — we support all storytellers</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-suku-red rounded-full flex items-center justify-center mx-auto mb-4">

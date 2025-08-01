@@ -34,11 +34,11 @@ export default function Contact() {
   return (
     <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 bg-suku-surface">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-20">
-          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-            Get in <span className="text-suku-red">Touch</span>
+        <div className="text-center mb-24">
+          <h2 className="text-5xl sm:text-6xl font-bold text-suku-text-primary mb-8 text-shadow-premium">
+            Get in <span className="gradient-text">Touch</span>
           </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-suku-text-secondary max-w-4xl mx-auto leading-relaxed font-light">
             Ready to transform your creative process? We'd love to hear from you and help bring your vision to life.
           </p>
         </div>

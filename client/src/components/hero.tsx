@@ -10,61 +10,61 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative pt-24 pb-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-suku-dark via-gray-900 to-black overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute top-20 left-10 w-72 h-72 bg-red-500/10 rounded-full blur-3xl opacity-50"></div>
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-red-600/5 rounded-full blur-3xl opacity-60"></div>
+    <section id="home" className="relative pt-32 pb-40 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-suku-dark via-suku-surface to-suku-surface-light overflow-hidden">
+      {/* Minimalist Background Elements */}
+      <div className="absolute top-32 left-1/4 w-96 h-96 bg-suku-red/5 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-32 right-1/4 w-80 h-80 bg-suku-red/3 rounded-full blur-3xl"></div>
       
-      <div className="relative max-w-6xl mx-auto text-center">
-        {/* Badge */}
-        <div className="inline-flex items-center px-4 py-2 bg-red-900/20 border border-red-500/30 rounded-full mb-8 glass-effect">
-          <Sparkles className="w-4 h-4 text-suku-red mr-2" />
-          <span className="text-sm font-medium text-suku-red">From Script to Screen. With AI.</span>
+      <div className="relative max-w-5xl mx-auto text-center">
+        {/* Minimalist Badge */}
+        <div className="inline-flex items-center px-6 py-3 bg-suku-surface-elevated border border-suku-border rounded-full mb-12 premium-glow">
+          <Sparkles className="w-5 h-5 text-suku-red mr-3" />
+          <span className="text-sm font-medium text-suku-text-secondary tracking-wide">FROM SCRIPT TO SCREEN. WITH AI.</span>
         </div>
 
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-8 leading-tight text-shadow">
+        <h1 className="text-6xl sm:text-7xl lg:text-8xl font-bold text-suku-text-primary mb-12 leading-[0.9] text-shadow-premium">
           Unleash the Future of{" "}
-          <span className="text-suku-red bg-gradient-to-r from-red-500 to-red-400 bg-clip-text text-transparent">
+          <span className="gradient-text">
             Creativity
           </span>
         </h1>
         
-        <p className="text-xl sm:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed">
+        <p className="text-2xl text-suku-text-secondary mb-16 max-w-4xl mx-auto leading-relaxed font-light">
           An AI-powered creative production platform for filmmakers, authors, and storytellers. 
           Transform your imagination into reality — from first idea to final delivery.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+        <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-20">
           <Button 
             onClick={() => scrollToSection("penora")}
-            className="bg-suku-red text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transform hover:scale-105 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center group"
+            className="bg-suku-red text-white px-10 py-5 rounded-2xl text-lg font-medium hover:bg-suku-red/90 transform hover:scale-[1.02] transition-all duration-300 premium-glow-hover flex items-center group"
           >
             Start Creating with Penora
-            <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
+            <ArrowRight className="w-5 h-5 ml-3 group-hover:translate-x-2 transition-transform duration-300" />
           </Button>
           
           <Button 
             onClick={() => scrollToSection("features")}
             variant="outline"
-            className="px-8 py-4 rounded-full text-lg font-semibold border-2 border-gray-600 text-gray-300 hover:border-suku-red hover:text-suku-red hover:bg-red-900/10 transition-all duration-200"
+            className="px-10 py-5 rounded-2xl text-lg font-medium border-2 border-suku-border text-suku-text-secondary hover:border-suku-red hover:text-suku-red hover:bg-suku-red/5 transition-all duration-300"
           >
             Explore Features
           </Button>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-3xl mx-auto">
-          <div className="text-center">
-            <div className="text-3xl font-bold text-suku-red mb-2">10x</div>
-            <div className="text-gray-400">Faster Creation</div>
+        {/* Premium Stats */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-4xl mx-auto">
+          <div className="text-center group">
+            <div className="text-5xl font-bold text-suku-red mb-3 group-hover:scale-110 transition-transform duration-300">10x</div>
+            <div className="text-suku-text-muted text-lg">Faster Creation</div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-suku-red mb-2">6+</div>
-            <div className="text-gray-400">AI-Powered Tools</div>
+          <div className="text-center group">
+            <div className="text-5xl font-bold text-suku-red mb-3 group-hover:scale-110 transition-transform duration-300">6+</div>
+            <div className="text-suku-text-muted text-lg">AI-Powered Tools</div>
           </div>
-          <div className="text-center">
-            <div className="text-3xl font-bold text-suku-red mb-2">100%</div>
-            <div className="text-gray-400">Commercial Safe</div>
+          <div className="text-center group">
+            <div className="text-5xl font-bold text-suku-red mb-3 group-hover:scale-110 transition-transform duration-300">100%</div>
+            <div className="text-suku-text-muted text-lg">Commercial Safe</div>
           </div>
         </div>
       </div>

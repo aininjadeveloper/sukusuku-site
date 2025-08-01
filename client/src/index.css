@@ -3,38 +3,43 @@
 @tailwind utilities;
 
 :root {
-  /* Dark theme by default for premium feel */
-  --background: hsl(0, 0%, 6%);
+  /* Premium Minimalist Dark Theme */
+  --background: hsl(0, 0%, 4%);
   --foreground: hsl(0, 0%, 98%);
-  --muted: hsl(0, 0%, 15%);
-  --muted-foreground: hsl(0, 0%, 65%);
-  --popover: hsl(0, 0%, 8%);
+  --muted: hsl(0, 0%, 12%);
+  --muted-foreground: hsl(0, 0%, 70%);
+  --popover: hsl(0, 0%, 6%);
   --popover-foreground: hsl(0, 0%, 98%);
-  --card: hsl(0, 0%, 8%);
+  --card: hsl(0, 0%, 6%);
   --card-foreground: hsl(0, 0%, 98%);
-  --border: hsl(0, 0%, 18%);
-  --input: hsl(0, 0%, 18%);
-  --primary: hsl(359, 100%, 48%);
+  --border: hsl(0, 0%, 20%);
+  --input: hsl(0, 0%, 12%);
+  --primary: hsl(359, 100%, 50%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(0, 0%, 15%);
+  --secondary: hsl(0, 0%, 12%);
   --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(0, 0%, 15%);
+  --accent: hsl(0, 0%, 12%);
   --accent-foreground: hsl(0, 0%, 98%);
   --destructive: hsl(0, 84.2%, 60.2%);
   --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(359, 100%, 48%);
-  --radius: 0.5rem;
+  --ring: hsl(359, 100%, 50%);
+  --radius: 0.75rem;
   
-  /* SukuSuku.ai Premium Dark Theme Colors */
-  --suku-red: hsl(359, 100%, 48%);
+  /* Premium Minimalist Color Palette */
+  --suku-red: hsl(359, 100%, 50%);
+  --suku-red-muted: hsl(359, 80%, 40%);
   --suku-white: hsl(0, 0%, 98%);
   --suku-black: hsl(0, 0%, 98%);
-  --suku-gray: hsl(0, 0%, 15%);
-  --suku-dark: hsl(0, 0%, 6%);
-  --suku-surface: hsl(0, 0%, 8%);
-  --suku-surface-light: hsl(0, 0%, 12%);
-  --suku-border: hsl(0, 0%, 18%);
-  --suku-text-muted: hsl(0, 0%, 65%);
+  --suku-gray: hsl(0, 0%, 12%);
+  --suku-dark: hsl(0, 0%, 4%);
+  --suku-surface: hsl(0, 0%, 6%);
+  --suku-surface-light: hsl(0, 0%, 10%);
+  --suku-surface-elevated: hsl(0, 0%, 14%);
+  --suku-border: hsl(0, 0%, 20%);
+  --suku-border-light: hsl(0, 0%, 25%);
+  --suku-text-primary: hsl(0, 0%, 98%);
+  --suku-text-secondary: hsl(0, 0%, 80%);
+  --suku-text-muted: hsl(0, 0%, 60%);
 }
 
 .dark {
@@ -99,34 +104,61 @@
     color: var(--suku-red);
   }
 
-  /* Enhanced animations and effects */
+  /* Premium Minimalist Utilities */
   .animate-float {
-    animation: float 6s ease-in-out infinite;
+    animation: float 8s ease-in-out infinite;
   }
 
   .animate-pulse-slow {
-    animation: pulse 3s ease-in-out infinite;
+    animation: pulse 4s ease-in-out infinite;
   }
 
   .gradient-text {
-    background: linear-gradient(135deg, var(--suku-red), #ff4757);
+    background: linear-gradient(135deg, var(--suku-red), hsl(359, 90%, 60%));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .glass-effect {
-    backdrop-filter: blur(12px);
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(16px);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
   }
 
-  .shadow-glow {
-    box-shadow: 0 0 30px rgba(244, 0, 9, 0.15);
+  .premium-glow {
+    box-shadow: 
+      0 0 40px rgba(244, 0, 9, 0.08),
+      0 4px 20px rgba(0, 0, 0, 0.3);
   }
 
-  .text-shadow {
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  .premium-glow-hover:hover {
+    box-shadow: 
+      0 0 60px rgba(244, 0, 9, 0.15),
+      0 8px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .text-shadow-premium {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  .minimal-border {
+    border: 1px solid var(--suku-border);
+  }
+
+  .minimal-border-hover:hover {
+    border-color: var(--suku-red);
+  }
+
+  .premium-card {
+    background: var(--suku-surface-elevated);
+    border: 1px solid var(--suku-border);
+    border-radius: 1rem;
+  }
+
+  .premium-card:hover {
+    border-color: var(--suku-red);
+    background: var(--suku-surface-light);
   }
 }
 
