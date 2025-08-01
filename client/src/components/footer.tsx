@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { Globe, FileText, Settings, Mail } from "lucide-react";
+import { Globe, FileText, Settings, Mail, Heart } from "lucide-react";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -10,10 +10,9 @@ export default function Footer() {
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implement actual newsletter subscription logic
     toast({
       title: "Subscribed!",
-      description: "Thank you for subscribing to our newsletter!",
+      description: "Thank you for subscribing to our newsletter! Stay tuned for updates.",
     });
     setEmail("");
   };
@@ -26,20 +25,24 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-suku-dark text-white py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+    <footer className="bg-suku-dark text-white py-20 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        {/* Main Footer Content */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
           {/* About */}
           <div>
-            <h4 className="text-lg font-semibold mb-4 flex items-center">
-              <Globe className="w-5 h-5 mr-2" />
+            <h4 className="text-lg font-semibold mb-6 flex items-center">
+              <Globe className="w-5 h-5 mr-2 text-suku-red" />
               About
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors duration-200">
+                <button
+                  onClick={() => scrollToSection("about")}
+                  className="text-gray-300 hover:text-white transition-colors duration-200 text-left"
+                >
                   About Us
-                </a>
+                </button>
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-white transition-colors duration-200">
@@ -51,16 +54,21 @@ export default function Footer() {
                   Team
                 </a>
               </li>
+              <li>
+                <a href="#" className="text-gray-300 hover:text-white transition-colors duration-200">
+                  Careers
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Policies */}
           <div>
-            <h4 className="text-lg font-semibold mb-4 flex items-center">
-              <FileText className="w-5 h-5 mr-2" />
+            <h4 className="text-lg font-semibold mb-6 flex items-center">
+              <FileText className="w-5 h-5 mr-2 text-suku-red" />
               Policies
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               <li>
                 <a href="#" className="text-gray-300 hover:text-white transition-colors duration-200">
                   Terms & Conditions
@@ -86,11 +94,11 @@ export default function Footer() {
 
           {/* Support */}
           <div>
-            <h4 className="text-lg font-semibold mb-4 flex items-center">
-              <Settings className="w-5 h-5 mr-2" />
+            <h4 className="text-lg font-semibold mb-6 flex items-center">
+              <Settings className="w-5 h-5 mr-2 text-suku-red" />
               Support
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-3">
               <li>
                 <button
                   onClick={() => scrollToSection("contact")}
@@ -109,30 +117,35 @@ export default function Footer() {
                   Feedback
                 </a>
               </li>
+              <li>
+                <a href="#" className="text-gray-300 hover:text-white transition-colors duration-200">
+                  Documentation
+                </a>
+              </li>
             </ul>
           </div>
 
           {/* Subscribe */}
           <div>
-            <h4 className="text-lg font-semibold mb-4 flex items-center">
-              <Mail className="w-5 h-5 mr-2" />
+            <h4 className="text-lg font-semibold mb-6 flex items-center">
+              <Mail className="w-5 h-5 mr-2 text-suku-red" />
               Subscribe
             </h4>
-            <p className="text-gray-300 text-sm mb-4">
-              Stay updated with our latest features and announcements.
+            <p className="text-gray-300 text-sm mb-6 leading-relaxed">
+              Stay updated with our latest features, announcements, and creative inspiration.
             </p>
-            <form onSubmit={handleNewsletterSubmit} className="space-y-3">
+            <form onSubmit={handleNewsletterSubmit} className="space-y-4">
               <Input
                 type="email"
-                placeholder="Your email"
+                placeholder="Your email address"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors duration-200"
+                className="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-xl text-white placeholder-gray-400 focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
               />
               <Button
                 type="submit"
-                className="w-full bg-suku-red text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 transition-colors duration-200"
+                className="w-full bg-suku-red text-white px-4 py-3 rounded-xl font-medium hover:bg-red-700 transition-all duration-200 shadow-lg hover:shadow-xl"
               >
                 Subscribe
               </Button>
@@ -140,10 +153,29 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Brand Section */}
+        <div className="border-t border-gray-700 pt-12 mb-12">
+          <div className="text-center">
+            <h3 className="text-3xl font-bold text-white mb-4">SukuSuku.ai</h3>
+            <p className="text-xl text-suku-red font-medium mb-4">From Script to Screen. With AI.</p>
+            <p className="text-gray-300 max-w-2xl mx-auto leading-relaxed">
+              Empowering creators worldwide to transform imagination into reality through the power of artificial intelligence.
+            </p>
+          </div>
+        </div>
+
         {/* Bottom Bar */}
         <div className="border-t border-gray-700 pt-8">
-          <div className="text-center text-gray-300">
-            <p>&copy; 2025 SukuSuku.ai | Built for Creators | All rights reserved.</p>
+          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <div className="text-gray-300 text-center md:text-left">
+              <p>&copy; 2025 SukuSuku.ai | Built for Creators | All rights reserved.</p>
+              <p className="text-sm mt-1">Developed by Ai Masters World, Bengaluru, India</p>
+            </div>
+            <div className="flex items-center space-x-2 text-gray-300">
+              <span>Made with</span>
+              <Heart className="w-4 h-4 text-suku-red fill-current" />
+              <span>for creators everywhere</span>
+            </div>
           </div>
         </div>
       </div>

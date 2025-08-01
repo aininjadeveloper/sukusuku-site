@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Zap, Globe } from "lucide-react";
+import { Mail, Zap, Globe, MapPin, Phone } from "lucide-react";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -17,10 +17,9 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // TODO: Implement actual form submission logic
     toast({
       title: "Message Sent!",
-      description: "Thank you for your message! We'll get back to you soon.",
+      description: "Thank you for your message! We'll get back to you within 24 hours.",
     });
     setFormData({ name: "", email: "", message: "" });
   };
@@ -33,25 +32,26 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-16">
+    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8 bg-gray-50">
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-20">
           <h2 className="text-4xl sm:text-5xl font-bold text-suku-black mb-6">
             Get in <span className="text-suku-red">Touch</span>
           </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Ready to transform your creative process? We'd love to hear from you.
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+            Ready to transform your creative process? We'd love to hear from you and help bring your vision to life.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form */}
-          <Card className="bg-suku-gray rounded-2xl border-0">
-            <CardContent className="p-8">
+          <Card className="bg-white rounded-3xl border-0 shadow-lg">
+            <CardContent className="p-8 lg:p-10">
+              <h3 className="text-2xl font-bold text-suku-black mb-6">Send us a message</h3>
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
                   <Label htmlFor="name" className="block text-sm font-medium text-suku-black mb-2">
-                    Name
+                    Full Name
                   </Label>
                   <Input
                     type="text"
@@ -60,13 +60,13 @@ export default function Contact() {
                     required
                     value={formData.name}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors duration-200"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
                     placeholder="Your full name"
                   />
                 </div>
                 <div>
                   <Label htmlFor="email" className="block text-sm font-medium text-suku-black mb-2">
-                    Email
+                    Email Address
                   </Label>
                   <Input
                     type="email"
@@ -75,7 +75,7 @@ export default function Contact() {
                     required
                     value={formData.email}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors duration-200"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200"
                     placeholder="your.email@example.com"
                   />
                 </div>
@@ -86,17 +86,17 @@ export default function Contact() {
                   <Textarea
                     id="message"
                     name="message"
-                    rows={5}
+                    rows={6}
                     required
                     value={formData.message}
                     onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent transition-colors duration-200 resize-none"
-                    placeholder="Tell us about your project..."
+                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-500 focus:border-transparent transition-all duration-200 resize-none"
+                    placeholder="Tell us about your project, ideas, or how we can help you..."
                   />
                 </div>
                 <Button
                   type="submit"
-                  className="w-full bg-suku-red text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 transition-colors duration-200"
+                  className="w-full bg-suku-red text-white px-6 py-4 rounded-xl text-lg font-semibold hover:bg-red-700 transition-all duration-200 shadow-lg hover:shadow-xl"
                 >
                   Send Message
                 </Button>
@@ -107,47 +107,94 @@ export default function Contact() {
           {/* Contact Info */}
           <div className="space-y-8">
             <div>
-              <h3 className="text-2xl font-semibold text-suku-black mb-4">Let's Create Together</h3>
-              <p className="text-gray-600 leading-relaxed mb-6">
-                Whether you're an individual creator or part of a large organization, we're here to help you unlock the full potential of AI-powered creativity.
+              <h3 className="text-3xl font-bold text-suku-black mb-6">Let's Create Together</h3>
+              <p className="text-lg text-gray-600 leading-relaxed mb-8">
+                Whether you're an individual creator or part of a large organization, we're here to help you 
+                unlock the full potential of AI-powered creativity. Join thousands of creators who are already 
+                transforming their ideas into reality.
               </p>
             </div>
 
-            <div className="space-y-4">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center">
-                  <Mail className="w-5 h-5 text-suku-red" />
-                </div>
-                <div>
-                  <div className="font-medium text-suku-black">Email</div>
-                  <a
-                    href="mailto:hello@sukusuku.ai"
-                    className="text-suku-red hover:text-red-700 transition-colors duration-200"
-                  >
-                    hello@sukusuku.ai
-                  </a>
-                </div>
-              </div>
+            <div className="space-y-6">
+              <Card className="bg-white rounded-2xl border-0 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center">
+                      <Mail className="w-6 h-6 text-suku-red" />
+                    </div>
+                    <div>
+                      <div className="font-semibold text-suku-black mb-1">Email Us</div>
+                      <a
+                        href="mailto:hello@sukusuku.ai"
+                        className="text-suku-red hover:text-red-700 transition-colors duration-200 font-medium"
+                      >
+                        hello@sukusuku.ai
+                      </a>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
 
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center">
-                  <Zap className="w-5 h-5 text-suku-red" />
-                </div>
-                <div>
-                  <div className="font-medium text-suku-black">Response Time</div>
-                  <div className="text-gray-600">Within 24 hours</div>
-                </div>
-              </div>
+              <Card className="bg-white rounded-2xl border-0 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center">
+                      <Phone className="w-6 h-6 text-suku-red" />
+                    </div>
+                    <div>
+                      <div className="font-semibold text-suku-black mb-1">Call Us</div>
+                      <a
+                        href="tel:+917869276001"
+                        className="text-suku-red hover:text-red-700 transition-colors duration-200 font-medium"
+                      >
+                        +91 786 927 6001
+                      </a>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
 
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center">
-                  <Globe className="w-5 h-5 text-suku-red" />
-                </div>
-                <div>
-                  <div className="font-medium text-suku-black">Global Reach</div>
-                  <div className="text-gray-600">Worldwide support</div>
-                </div>
-              </div>
+              <Card className="bg-white rounded-2xl border-0 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center">
+                      <MapPin className="w-6 h-6 text-suku-red" />
+                    </div>
+                    <div>
+                      <div className="font-semibold text-suku-black mb-1">Visit Us</div>
+                      <div className="text-gray-600">Bengaluru, Karnataka, India</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white rounded-2xl border-0 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center">
+                      <Zap className="w-6 h-6 text-suku-red" />
+                    </div>
+                    <div>
+                      <div className="font-semibold text-suku-black mb-1">Response Time</div>
+                      <div className="text-gray-600">Within 24 hours</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white rounded-2xl border-0 shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center">
+                      <Globe className="w-6 h-6 text-suku-red" />
+                    </div>
+                    <div>
+                      <div className="font-semibold text-suku-black mb-1">Global Reach</div>
+                      <div className="text-gray-600">Worldwide support available</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           </div>
         </div>

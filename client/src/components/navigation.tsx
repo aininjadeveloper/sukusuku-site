@@ -25,9 +25,9 @@ export default function Navigation() {
 
   return (
     <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
-        isScrolled ? "bg-white/95 backdrop-blur-md" : "bg-white/80 backdrop-blur-md"
-      } border-b border-gray-100`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-white/90 backdrop-blur-md"
+      }`}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
@@ -35,7 +35,7 @@ export default function Navigation() {
           <div className="flex-shrink-0">
             <button 
               onClick={() => scrollToSection("home")}
-              className="text-2xl font-bold text-suku-red hover:opacity-80 transition-opacity"
+              className="text-2xl font-bold text-suku-red hover:opacity-80 transition-opacity duration-200"
             >
               SukuSuku.ai
             </button>
@@ -80,10 +80,10 @@ export default function Navigation() {
           {/* CTA Button */}
           <div className="hidden md:block">
             <Button 
-              onClick={() => scrollToSection("contact")}
-              className="bg-suku-red text-white px-6 py-2.5 rounded-full font-medium hover:bg-red-700 transition-colors duration-200"
+              onClick={() => scrollToSection("penora")}
+              className="bg-suku-red text-white px-6 py-2.5 rounded-full font-medium hover:bg-red-700 transition-all duration-200 shadow-sm hover:shadow-md"
             >
-              Get Early Access
+              Try Penora
             </Button>
           </div>
 
@@ -103,7 +103,7 @@ export default function Navigation() {
         {/* Mobile Navigation */}
         {isMenuOpen && (
           <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-t border-gray-100">
+            <div className="px-2 pt-2 pb-3 space-y-1 bg-white/95 backdrop-blur-md border-t border-gray-100">
               <button 
                 onClick={() => scrollToSection("home")}
                 className="block w-full text-left px-3 py-2 text-suku-black hover:text-suku-red transition-colors duration-200 font-medium"
@@ -135,10 +135,10 @@ export default function Navigation() {
                 Contact
               </button>
               <Button 
-                onClick={() => scrollToSection("contact")}
-                className="mx-3 mt-4 w-[calc(100%-1.5rem)] bg-suku-red text-white px-6 py-2.5 rounded-full font-medium hover:bg-red-700 transition-colors duration-200"
+                onClick={() => scrollToSection("penora")}
+                className="mx-3 mt-4 w-[calc(100%-1.5rem)] bg-suku-red text-white px-6 py-2.5 rounded-full font-medium hover:bg-red-700 transition-all duration-200"
               >
-                Get Early Access
+                Try Penora
               </Button>
             </div>
           </div>

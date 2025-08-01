@@ -1,6 +1,7 @@
 import Navigation from "@/components/navigation";
 import Hero from "@/components/hero";
 import Features from "@/components/features";
+import Penora from "@/components/penora";
 import UseCases from "@/components/use-cases";
 import OurCreation from "@/components/our-creation";
 import Contact from "@/components/contact";
@@ -13,6 +14,7 @@ export default function Home() {
       <main>
         <Hero />
         <Features />
+        <Penora />
         <UseCases />
         <OurCreation />
         <Contact />
