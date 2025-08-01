@@ -42,35 +42,35 @@ export default function Features() {
   ];
 
   return (
-    <section id="features" className="py-32 px-4 sm:px-6 lg:px-8 bg-suku-surface">
+    <section id="features" className="py-20 px-4 sm:px-6 lg:px-8 bg-suku-surface">
       <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-20">
-          <h2 className="text-5xl sm:text-6xl lg:text-7xl font-black text-white mb-8">
-            AI-Powered <span className="bg-gradient-to-r from-suku-red to-red-400 bg-clip-text text-transparent">Creative Suite</span>
+        <div className="text-center mb-16">
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
+            AI-Powered <span className="text-suku-red">Creative Suite</span>
           </h2>
-          <p className="text-xl text-gray-200 max-w-4xl mx-auto leading-relaxed font-light">
+          <p className="text-lg text-suku-text-secondary max-w-3xl mx-auto leading-relaxed">
             Everything you need to bring your creative vision to life, powered by cutting-edge artificial intelligence. 
             All tools use commercial-safe, open-source AI models — so you retain full ownership of your work.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {features.map((feature, index) => (
             <Card 
               key={index} 
-              className="group bg-suku-surface-light border border-suku-border rounded-3xl transition-all duration-500 hover:border-suku-red hover:shadow-2xl hover:shadow-red-500/20 transform hover:-translate-y-2"
+              className="apple-card group hover:border-suku-red/30"
             >
               <CardContent className="p-8">
-                <div className="w-16 h-16 bg-gradient-to-br from-suku-red/20 to-red-600/20 border border-suku-red/30 rounded-2xl flex items-center justify-center mb-6 group-hover:from-suku-red/30 group-hover:to-red-600/30 group-hover:border-suku-red transition-all duration-300 group-hover:scale-110 shadow-lg shadow-red-500/10">
+                <div className="w-12 h-12 bg-suku-red/10 border border-suku-red/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-suku-red/20 transition-colors duration-300">
                   {feature.icon}
                 </div>
-                <h3 className="text-xl font-bold text-white mb-4 group-hover:text-suku-red transition-colors duration-300">
+                <h3 className="text-lg font-bold text-white mb-3 group-hover:text-suku-red transition-colors duration-300">
                   {feature.title}
                 </h3>
-                <p className="text-gray-300 leading-relaxed mb-4">
+                <p className="text-suku-text-secondary leading-relaxed mb-3">
                   {feature.description}
                 </p>
-                <div className="text-sm text-suku-red font-semibold">
+                <div className="text-sm text-suku-red font-medium">
                   {feature.details}
                 </div>
               </CardContent>

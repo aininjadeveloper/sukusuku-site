@@ -1,46 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Premium Minimalist Dark Theme */
-  --background: hsl(0, 0%, 4%);
-  --foreground: hsl(0, 0%, 98%);
-  --muted: hsl(0, 0%, 12%);
-  --muted-foreground: hsl(0, 0%, 70%);
-  --popover: hsl(0, 0%, 6%);
-  --popover-foreground: hsl(0, 0%, 98%);
-  --card: hsl(0, 0%, 6%);
-  --card-foreground: hsl(0, 0%, 98%);
-  --border: hsl(0, 0%, 20%);
-  --input: hsl(0, 0%, 12%);
-  --primary: hsl(359, 100%, 50%);
+  /* Apple-inspired Premium Minimal Dark Theme */
+  --background: hsl(0, 0%, 7%);
+  --foreground: hsl(0, 0%, 94%);
+  --muted: hsl(0, 0%, 10%);
+  --muted-foreground: hsl(0, 0%, 65%);
+  --popover: hsl(0, 0%, 8%);
+  --popover-foreground: hsl(0, 0%, 94%);
+  --card: hsl(0, 0%, 8%);
+  --card-foreground: hsl(0, 0%, 94%);
+  --border: hsl(0, 0%, 15%);
+  --input: hsl(0, 0%, 10%);
+  --primary: hsl(0, 100%, 49%);
   --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(0, 0%, 12%);
-  --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(0, 0%, 12%);
-  --accent-foreground: hsl(0, 0%, 98%);
+  --secondary: hsl(0, 0%, 10%);
+  --secondary-foreground: hsl(0, 0%, 94%);
+  --accent: hsl(0, 0%, 10%);
+  --accent-foreground: hsl(0, 0%, 94%);
   --destructive: hsl(0, 84.2%, 60.2%);
-  --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(359, 100%, 50%);
-  --radius: 0.75rem;
+  --destructive-foreground: hsl(0, 0%, 94%);
+  --ring: hsl(0, 100%, 49%);
+  --radius: 0.5rem;
   
-  /* Superior Dark & Red Color Palette */
-  --suku-red: hsl(0, 100%, 62%);
-  --suku-red-muted: hsl(0, 90%, 55%);
-  --suku-red-dark: hsl(0, 85%, 45%);
-  --suku-white: hsl(0, 0%, 100%);
-  --suku-black: hsl(0, 0%, 4%);
-  --suku-gray: hsl(0, 0%, 10%);
-  --suku-dark: hsl(0, 0%, 4%);
-  --suku-surface: hsl(0, 0%, 8%);
-  --suku-surface-light: hsl(0, 0%, 12%);
-  --suku-surface-elevated: hsl(0, 0%, 16%);
-  --suku-border: hsl(0, 0%, 20%);
-  --suku-border-light: hsl(0, 0%, 25%);
-  --suku-text-primary: hsl(0, 0%, 100%);
-  --suku-text-secondary: hsl(0, 0%, 90%);
-  --suku-text-muted: hsl(0, 0%, 75%);
+  /* Apple-style SukuSuku Color Palette */
+  --suku-red: #F40009;
+  --suku-red-hover: #d60008;
+  --suku-white: #F0F0F0;
+  --suku-black: #121212;
+  --suku-dark-gray: #1a1a1a;
+  --suku-surface: #121212;
+  --suku-surface-light: #1a1a1a;
+  --suku-border: #2a2a2a;
+  --suku-text-primary: #F0F0F0;
+  --suku-text-secondary: #e0e0e0;
+  --suku-text-muted: #a0a0a0;
 }
 
 .dark {
@@ -72,7 +70,12 @@
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    background-color: var(--suku-black);
+    color: var(--suku-text-primary);
   }
 
   html {
@@ -81,44 +84,78 @@
 }
 
 @layer components {
-  .suku-red {
-    color: var(--suku-red);
-  }
-  
+  /* Apple-style Color Utilities */
   .bg-suku-red {
     background-color: var(--suku-red);
   }
   
-  .bg-suku-gray {
-    background-color: var(--suku-gray);
+  .bg-suku-black {
+    background-color: var(--suku-black);
   }
   
-  .bg-suku-dark {
-    background-color: var(--suku-dark);
+  .bg-suku-dark-gray {
+    background-color: var(--suku-dark-gray);
   }
   
-  .text-suku-black {
-    color: var(--suku-black);
+  .bg-suku-surface {
+    background-color: var(--suku-surface);
+  }
+  
+  .bg-suku-surface-light {
+    background-color: var(--suku-surface-light);
   }
   
   .text-suku-red {
     color: var(--suku-red);
   }
-
-  /* Premium Minimalist Utilities */
-  .animate-float {
-    animation: float 8s ease-in-out infinite;
+  
+  .text-suku-white {
+    color: var(--suku-white);
+  }
+  
+  .text-suku-primary {
+    color: var(--suku-text-primary);
+  }
+  
+  .text-suku-secondary {
+    color: var(--suku-text-secondary);
+  }
+  
+  .text-suku-muted {
+    color: var(--suku-text-muted);
+  }
+  
+  .border-suku-border {
+    border-color: var(--suku-border);
   }
 
-  .animate-pulse-slow {
-    animation: pulse 4s ease-in-out infinite;
+  /* Apple-style Button */
+  .apple-button {
+    @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 ease-out;
+  }
+  
+  .apple-button-red {
+    @apply apple-button;
+    background-color: var(--suku-red);
+    color: white;
+  }
+  
+  .apple-button-red:hover {
+    background-color: var(--suku-red-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(244, 0, 9, 0.25);
   }
 
-  .gradient-text {
-    background: linear-gradient(135deg, var(--suku-red), hsl(359, 90%, 60%));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+  /* Premium Card Styling */
+  .apple-card {
+    @apply rounded-lg p-8 transition-all duration-300;
+    background-color: var(--suku-surface-light);
+    border: 1px solid var(--suku-border);
+  }
+  
+  .apple-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
   }
 
   .glass-effect {

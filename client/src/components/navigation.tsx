@@ -26,120 +26,127 @@ export default function Navigation() {
   return (
     <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-suku-dark/98 backdrop-blur-xl border-b border-suku-red/20 shadow-2xl shadow-red-500/10" : "bg-suku-dark/95 backdrop-blur-xl"
+        isScrolled 
+          ? "backdrop-blur-xl border-b border-suku-border shadow-lg" 
+          : "backdrop-blur-xl"
       }`}
+      style={{
+        background: isScrolled 
+          ? 'linear-gradient(135deg, #121212 0%, #1a1a1a 100%)'
+          : 'linear-gradient(135deg, rgba(18, 18, 18, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%)'
+      }}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-18">
-          {/* Superior Logo */}
+        <div className="flex justify-between items-center h-16">
+          {/* Apple-style Logo */}
           <div className="flex-shrink-0 flex items-center space-x-3">
-            <div className="w-10 h-10 bg-gradient-to-br from-suku-red to-red-600 rounded-xl flex items-center justify-center shadow-lg shadow-red-500/30">
-              <span className="text-white font-black text-lg">S</span>
+            <div className="w-8 h-8 bg-suku-red rounded-lg flex items-center justify-center">
+              <span className="text-white font-bold text-sm">S</span>
             </div>
             <button 
               onClick={() => scrollToSection("home")}
-              className="text-2xl font-black text-white hover:text-suku-red transition-colors duration-300"
+              className="text-xl font-bold text-white hover:text-suku-red transition-colors duration-200"
             >
-              SukuSuku.ai
+              SukuSuku<span className="text-suku-red">.</span>ai
             </button>
           </div>
 
-          {/* Superior Desktop Navigation */}
+          {/* Apple-style Desktop Navigation */}
           <div className="hidden md:block">
-            <div className="ml-10 flex items-baseline space-x-10">
+            <div className="ml-10 flex items-center space-x-8">
               <button 
                 onClick={() => scrollToSection("home")}
-                className="text-gray-300 hover:text-white hover:text-suku-red transition-colors duration-300 font-semibold text-lg"
+                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
                 Home
               </button>
               <button 
                 onClick={() => scrollToSection("about")}
-                className="text-gray-300 hover:text-white hover:text-suku-red transition-colors duration-300 font-semibold text-lg"
+                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
                 About
               </button>
               <button 
                 onClick={() => scrollToSection("features")}
-                className="text-gray-300 hover:text-white hover:text-suku-red transition-colors duration-300 font-semibold text-lg"
+                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
                 Features
               </button>
               <button 
                 onClick={() => scrollToSection("use-cases")}
-                className="text-gray-300 hover:text-white hover:text-suku-red transition-colors duration-300 font-semibold text-lg"
+                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
                 Use Cases
               </button>
               <button 
                 onClick={() => scrollToSection("contact")}
-                className="text-gray-300 hover:text-white hover:text-suku-red transition-colors duration-300 font-semibold text-lg"
+                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
                 Contact
               </button>
             </div>
           </div>
 
-          {/* Superior CTA Button */}
+          {/* Apple-style CTA Button */}
           <div className="hidden md:block">
             <Button 
               onClick={() => scrollToSection("penora")}
-              className="bg-gradient-to-r from-suku-red to-red-500 hover:from-red-500 hover:to-red-600 text-white px-8 py-3 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg shadow-red-500/30 hover:shadow-red-500/50"
+              className="bg-suku-red hover:bg-suku-red-hover text-white px-6 py-2 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
             >
               Try Penora
             </Button>
           </div>
 
-          {/* Premium Mobile menu button */}
+          {/* Apple-style Mobile menu button */}
           <div className="md:hidden">
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-suku-text-secondary hover:text-suku-red transition-colors duration-300"
+              className="text-white hover:text-suku-red transition-colors duration-200"
             >
               {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
           </div>
         </div>
 
-        {/* Premium Mobile Navigation */}
+        {/* Apple-style Mobile Navigation */}
         {isMenuOpen && (
           <div className="md:hidden">
-            <div className="px-4 pt-4 pb-6 space-y-2 bg-suku-surface/95 backdrop-blur-xl border-t border-suku-border">
+            <div className="px-4 pt-4 pb-6 space-y-1 bg-suku-surface/95 backdrop-blur-xl border-t border-suku-border">
               <button 
                 onClick={() => scrollToSection("home")}
-                className="block w-full text-left px-4 py-3 text-suku-text-secondary hover:text-suku-red hover:bg-suku-red/5 transition-all duration-300 font-medium rounded-xl"
+                className="block w-full text-left px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
                 Home
               </button>
               <button 
                 onClick={() => scrollToSection("about")}
-                className="block w-full text-left px-4 py-3 text-suku-text-secondary hover:text-suku-red hover:bg-suku-red/5 transition-all duration-300 font-medium rounded-xl"
+                className="block w-full text-left px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
                 About
               </button>
               <button 
                 onClick={() => scrollToSection("features")}
-                className="block w-full text-left px-4 py-3 text-suku-text-secondary hover:text-suku-red hover:bg-suku-red/5 transition-all duration-300 font-medium rounded-xl"
+                className="block w-full text-left px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
                 Features
               </button>
               <button 
                 onClick={() => scrollToSection("use-cases")}
-                className="block w-full text-left px-4 py-3 text-suku-text-secondary hover:text-suku-red hover:bg-suku-red/5 transition-all duration-300 font-medium rounded-xl"
+                className="block w-full text-left px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
                 Use Cases
               </button>
               <button 
                 onClick={() => scrollToSection("contact")}
-                className="block w-full text-left px-4 py-3 text-suku-text-secondary hover:text-suku-red hover:bg-suku-red/5 transition-all duration-300 font-medium rounded-xl"
+                className="block w-full text-left px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
                 Contact
               </button>
               <Button 
                 onClick={() => scrollToSection("penora")}
-                className="mt-6 w-full bg-suku-red text-white px-6 py-3 rounded-2xl font-medium hover:bg-suku-red/90 transition-all duration-300 premium-glow-hover"
+                className="mt-4 w-full bg-suku-red hover:bg-suku-red-hover text-white px-6 py-3 rounded-lg font-medium transition-all duration-200"
               >
                 Try Penora
               </Button>

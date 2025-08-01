@@ -25,10 +25,10 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-suku-dark text-white py-20 px-4 sm:px-6 lg:px-8">
+    <footer style={{ backgroundColor: '#0e0e0e' }} className="text-white py-16 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* About */}
           <div>
             <h4 className="text-lg font-semibold mb-6 flex items-center">
@@ -168,7 +168,7 @@ export default function Footer() {
         <div className="border-t border-gray-700 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-gray-300 text-center md:text-left">
-              <p>&copy; 2025 SukuSuku.ai | Built for Creators | All rights reserved.</p>
+              <p>&copy; 2025 SukuSuku.ai. All rights reserved.</p>
               <p className="text-sm mt-1">Developed by Ai Masters World, Bengaluru, India</p>
             </div>
             <div className="flex items-center space-x-2 text-gray-300">

@@ -61,6 +61,20 @@ export default {
           border: "var(--sidebar-border)",
           ring: "var(--sidebar-ring)",
         },
+        // Apple-style SukuSuku theme colors
+        suku: {
+          red: "var(--suku-red)",
+          "red-hover": "var(--suku-red-hover)",
+          white: "var(--suku-white)",
+          black: "var(--suku-black)",
+          "dark-gray": "var(--suku-dark-gray)",
+          surface: "var(--suku-surface)",
+          "surface-light": "var(--suku-surface-light)",
+          border: "var(--suku-border)",
+          "text-primary": "var(--suku-text-primary)",
+          "text-secondary": "var(--suku-text-secondary)",
+          "text-muted": "var(--suku-text-muted)",
+        },
       },
       keyframes: {
         "accordion-down": {
