@@ -2,11 +2,20 @@
 
 ## Overview
 
-sukusuku.ai is a modern, minimalistic AI-powered creative platform designed for filmmakers, writers, creators, and educators. The application features a professional Apple-style design with a clean interface showcasing the platform's flagship product "Penora" - an AI creative suite that offers script writing, music generation, video editing, and visual design capabilities. The project is built as a full-stack web application with a React frontend and Express backend, featuring a marketing landing page with smooth navigation and responsive design.
+sukusuku.ai is a modern, minimalistic AI-powered creative platform designed for filmmakers, writers, creators, and educators. The application features a professional Apple-style design with a clean interface showcasing the platform's flagship products "Penora" and "ImageGene" - AI creative suites that offer script writing, AI image generation, music generation, video editing, and visual design capabilities. The project is built as a full-stack web application with a React frontend and Express backend, featuring a marketing landing page with smooth navigation and responsive design.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+
+## Recent Changes (August 2025)
+
+- **ImageGene Integration**: Added full ImageGene AI image generator integration with dedicated full-screen interface
+- **Navigation Updates**: Added "Try ImageGene" to main navigation (desktop and mobile)
+- **New Routes**: Created `/imagegene` route for full-screen ImageGene experience
+- **Home Page Enhancement**: Added ImageGene showcase section with features and call-to-action
+- **Features Update**: Updated features section to highlight ImageGene availability
+- **Hostinger Builds**: Created cache-busted builds for deployment with ImageGene functionality
 
 ## System Architecture
 

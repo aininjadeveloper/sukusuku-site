@@ -71,6 +71,12 @@ export default function Navigation() {
                 Features
               </button>
               <button 
+                onClick={() => navigate("/imagegene")}
+                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
+              >
+                Try ImageGene
+              </button>
+              <button 
                 onClick={() => scrollToSection("use-cases")}
                 className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
@@ -129,6 +135,12 @@ export default function Navigation() {
                 className="block w-full text-left px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
                 Features
+              </button>
+              <button 
+                onClick={() => navigate("/imagegene")}
+                className="block w-full text-left px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium"
+              >
+                Try ImageGene
               </button>
               <button 
                 onClick={() => scrollToSection("use-cases")}

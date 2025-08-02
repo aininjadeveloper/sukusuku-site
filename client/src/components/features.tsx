@@ -17,9 +17,9 @@ export default function Features() {
     },
     {
       icon: <Image className="w-8 h-8 text-suku-red" />,
-      title: "Poster Generator",
-      description: "Design high-resolution posters and YouTube thumbnails with one click using commercial-safe AI models.",
-      details: "High-res posters and YouTube thumbnails"
+      title: "ImageGene",
+      description: "Create stunning visuals, posters, and artwork with our advanced AI image generator. Try it now with multiple art styles and custom controls.",
+      details: "Available now • Try ImageGene"
     },
     {
       icon: <Music className="w-8 h-8 text-suku-red" />,
