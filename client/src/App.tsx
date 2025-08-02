@@ -9,11 +9,13 @@ import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsConditions from "@/pages/terms-conditions";
 import Disclaimer from "@/pages/disclaimer";
 import RefundPolicy from "@/pages/refund-policy";
+import PenoraFull from "@/pages/penora-full";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/penora" component={PenoraFull} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-conditions" component={TermsConditions} />
       <Route path="/disclaimer" component={Disclaimer} />

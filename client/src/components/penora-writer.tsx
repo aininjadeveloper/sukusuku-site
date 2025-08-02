@@ -71,7 +71,7 @@ export default function PenoraWriter() {
             Live Demo
           </Badge>
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-            Try <span className="text-suku-red">PenoraWriter</span>
+            Try <span className="text-suku-red">Penora</span>
           </h2>
           <p className="text-xl text-suku-text-secondary max-w-3xl mx-auto leading-relaxed">
             Experience the magic of AI-powered storytelling with our live PenoraWriter application. 

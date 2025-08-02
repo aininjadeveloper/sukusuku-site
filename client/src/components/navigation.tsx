@@ -2,10 +2,12 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/logo";
+import { useLocation } from "wouter";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [, navigate] = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,12 +71,6 @@ export default function Navigation() {
                 Features
               </button>
               <button 
-                onClick={() => scrollToSection("penora-writer")}
-                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
-              >
-                Try PenoraWriter
-              </button>
-              <button 
                 onClick={() => scrollToSection("use-cases")}
                 className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
@@ -92,7 +88,7 @@ export default function Navigation() {
           {/* Apple-style CTA Button */}
           <div className="hidden md:block">
             <Button 
-              onClick={() => scrollToSection("penora")}
+              onClick={() => navigate("/penora")}
               className="bg-suku-red hover:bg-suku-red-hover text-white px-6 py-2 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
             >
               Try Penora
@@ -147,7 +143,7 @@ export default function Navigation() {
                 Contact
               </button>
               <Button 
-                onClick={() => scrollToSection("penora")}
+                onClick={() => navigate("/penora")}
                 className="mt-4 w-full bg-suku-red hover:bg-suku-red-hover text-white px-6 py-3 rounded-lg font-medium transition-all duration-200"
               >
                 Try Penora
