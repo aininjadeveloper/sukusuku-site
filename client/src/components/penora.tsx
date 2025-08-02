@@ -2,8 +2,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Sparkles, Book, Film, Users, Zap } from "lucide-react";
+import { useLocation } from "wouter";
 
 export default function Penora() {
+  const [, navigate] = useLocation();
+  
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -89,15 +92,8 @@ export default function Penora() {
                     onClick={() => scrollToSection("penora-writer")}
                     className="bg-suku-red text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center group"
                   >
-                    Try PenoraWriter
+                    Try Penora
                     <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
-                  </Button>
-                  <Button 
-                    onClick={() => scrollToSection("contact")}
-                    variant="outline"
-                    className="px-8 py-4 rounded-full text-lg font-semibold border-2 border-suku-red text-suku-red hover:bg-suku-red hover:text-white transition-all duration-200"
-                  >
-                    Get Full Access
                   </Button>
                 </div>
               </div>
@@ -105,9 +101,12 @@ export default function Penora() {
               {/* Right Side - Visual */}
               <div className="bg-gradient-to-br from-red-50 to-gray-50 p-8 lg:p-12 flex items-center justify-center">
                 <div className="text-center">
-                  <div className="w-32 h-32 bg-suku-red rounded-3xl flex items-center justify-center mb-6 shadow-lg transform rotate-3 hover:rotate-0 transition-transform duration-300">
+                  <Button
+                    onClick={() => navigate("/penora")}
+                    className="w-32 h-32 bg-suku-red rounded-3xl flex items-center justify-center mb-6 shadow-lg transform rotate-3 hover:rotate-0 transition-all duration-300 hover:shadow-xl hover:bg-red-700"
+                  >
                     <Book className="w-16 h-16 text-white" />
-                  </div>
+                  </Button>
                   <h4 className="text-2xl font-bold text-suku-black mb-2">Enter the Zone</h4>
                   <p className="text-gray-600">Where creativity meets AI</p>
                 </div>

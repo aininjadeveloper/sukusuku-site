@@ -29,7 +29,7 @@ export default function PenoraWriter() {
         <div className="flex items-center justify-between p-4 border-b border-suku-border bg-suku-surface">
           <div className="flex items-center space-x-3">
             <BookOpen className="w-5 h-5 text-suku-red" />
-            <h3 className="text-lg font-semibold text-white">PenoraWriter</h3>
+            <h3 className="text-lg font-semibold text-white">Penora</h3>
           </div>
           <div className="flex items-center space-x-2">
             <Button
@@ -54,7 +54,7 @@ export default function PenoraWriter() {
         <iframe
           src={PENORA_WRITER_URL}
           className="w-full h-[calc(100vh-80px)] border-0"
-          title="PenoraWriter App"
+          title="Penora App"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
         />
@@ -74,7 +74,7 @@ export default function PenoraWriter() {
             Try <span className="text-suku-red">Penora</span>
           </h2>
           <p className="text-xl text-suku-text-secondary max-w-3xl mx-auto leading-relaxed">
-            Experience the magic of AI-powered storytelling with our live PenoraWriter application. 
+            Experience the magic of AI-powered storytelling with our live Penora application. 
             Start creating compelling narratives in seconds.
           </p>
         </div>
@@ -88,7 +88,7 @@ export default function PenoraWriter() {
                   <BookOpen className="w-5 h-5 text-suku-red" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-semibold text-white">PenoraWriter</h3>
+                  <h3 className="text-lg font-semibold text-white">Penora</h3>
                   <p className="text-sm text-suku-text-muted">AI-Powered Creative Writing Platform</p>
                 </div>
               </div>
@@ -120,7 +120,7 @@ export default function PenoraWriter() {
               <iframe
                 src={PENORA_WRITER_URL}
                 className="w-full h-[600px] border-0 rounded-b-2xl"
-                title="PenoraWriter App"
+                title="Penora App"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
               />
@@ -129,7 +129,7 @@ export default function PenoraWriter() {
               <div className="absolute inset-0 bg-suku-black/50 flex items-center justify-center rounded-b-2xl pointer-events-none opacity-0 transition-opacity duration-300">
                 <div className="text-center">
                   <div className="animate-spin w-8 h-8 border-2 border-suku-red border-t-transparent rounded-full mx-auto mb-4"></div>
-                  <p className="text-white">Loading PenoraWriter...</p>
+                  <p className="text-white">Loading Penora...</p>
                 </div>
               </div>
             </div>
