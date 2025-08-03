@@ -99,38 +99,46 @@ export default function Navigation() {
           </div>
 
           {/* Apple-style Explore Dropdown */}
-          <div className="hidden md:block relative" ref={dropdownRef}>
-            <Button 
-              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="bg-suku-red hover:bg-suku-red-hover text-white px-6 py-2 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2"
+          <div className="hidden md:flex items-center space-x-4">
+            <a
+              href="/api/login"
+              className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
             >
-              Explore
-              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
-            </Button>
-            
-            {/* Dropdown Menu */}
-            {isDropdownOpen && (
-              <div className="absolute top-full right-0 mt-2 w-48 bg-suku-surface border border-suku-border rounded-lg shadow-lg overflow-hidden z-50">
-                <button
-                  onClick={() => {
-                    navigate("/penora");
-                    setIsDropdownOpen(false);
-                  }}
-                  className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
-                >
-                  Try Penora
-                </button>
-                <button
-                  onClick={() => {
-                    navigate("/imagegene");
-                    setIsDropdownOpen(false);
-                  }}
-                  className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
-                >
-                  Try ImageGene
-                </button>
-              </div>
-            )}
+              Login
+            </a>
+            <div className="relative" ref={dropdownRef}>
+              <Button 
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                className="bg-suku-red hover:bg-suku-red-hover text-white px-6 py-2 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2"
+              >
+                Explore
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+              </Button>
+              
+              {/* Dropdown Menu */}
+              {isDropdownOpen && (
+                <div className="absolute top-full right-0 mt-2 w-48 bg-suku-surface border border-suku-border rounded-lg shadow-lg overflow-hidden z-50">
+                  <button
+                    onClick={() => {
+                      navigate("/penora");
+                      setIsDropdownOpen(false);
+                    }}
+                    className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
+                  >
+                    Try Penora
+                  </button>
+                  <button
+                    onClick={() => {
+                      navigate("/imagegene");
+                      setIsDropdownOpen(false);
+                    }}
+                    className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
+                  >
+                    Try ImageGene
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Apple-style Mobile menu button */}
@@ -180,6 +188,12 @@ export default function Navigation() {
               >
                 Contact
               </button>
+              <a
+                href="/api/login"
+                className="block w-full text-center px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium border border-suku-border rounded-lg mt-4"
+              >
+                Login
+              </a>
               <div className="mt-4 space-y-2">
                 <Button 
                   onClick={() => {
