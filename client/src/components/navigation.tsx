@@ -1,15 +1,44 @@
 import { useState, useEffect, useRef } from "react";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, User as UserIcon, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Logo from "@/components/logo";
 import { useLocation } from "wouter";
+import { useAuth } from "@/hooks/useAuth";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [, navigate] = useLocation();
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const userMenuRef = useRef<HTMLDivElement>(null);
+  const { user, isLoading } = useAuth();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+
+  const logoutMutation = useMutation({
+    mutationFn: () => apiRequest("/api/auth/logout", "POST"),
+    onSuccess: () => {
+      queryClient.clear();
+      toast({
+        title: "Logged out",
+        description: "You have been successfully logged out.",
+      });
+      setIsUserMenuOpen(false);
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to logout. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -24,6 +53,9 @@ export default function Navigation() {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsDropdownOpen(false);
+      }
+      if (userMenuRef.current && !userMenuRef.current.contains(event.target as Node)) {
+        setIsUserMenuOpen(false);
       }
     };
 
@@ -98,47 +130,135 @@ export default function Navigation() {
             </div>
           </div>
 
-          {/* Apple-style Explore Dropdown */}
+          {/* User Authentication Section */}
           <div className="hidden md:flex items-center space-x-4">
-            <a
-              href="/api/login"
-              className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
-            >
-              Login
-            </a>
-            <div className="relative" ref={dropdownRef}>
-              <Button 
-                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="bg-suku-red hover:bg-suku-red-hover text-white px-6 py-2 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2"
-              >
-                Explore
-                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
-              </Button>
-              
-              {/* Dropdown Menu */}
-              {isDropdownOpen && (
-                <div className="absolute top-full right-0 mt-2 w-48 bg-suku-surface border border-suku-border rounded-lg shadow-lg overflow-hidden z-50">
+            {isLoading ? (
+              <div className="w-8 h-8 rounded-full bg-gray-700 animate-pulse"></div>
+            ) : user ? (
+              <div className="flex items-center space-x-4">
+                {/* User Menu */}
+                <div className="relative" ref={userMenuRef}>
                   <button
-                    onClick={() => {
-                      navigate("/penora");
-                      setIsDropdownOpen(false);
-                    }}
-                    className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
+                    onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
+                    className="flex items-center space-x-2 text-white hover:text-suku-red transition-colors duration-200"
                   >
-                    Try Penora
+                    <Avatar className="w-8 h-8">
+                      <AvatarImage src={user.profileImageUrl} alt={user.firstName} />
+                      <AvatarFallback className="bg-suku-red text-white text-sm">
+                        {user.firstName?.[0]}{user.lastName?.[0]}
+                      </AvatarFallback>
+                    </Avatar>
+                    <span className="font-medium">{user.firstName}</span>
+                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isUserMenuOpen ? 'rotate-180' : ''}`} />
                   </button>
-                  <button
-                    onClick={() => {
-                      navigate("/imagegene");
-                      setIsDropdownOpen(false);
-                    }}
-                    className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
-                  >
-                    Try ImageGene
-                  </button>
+
+                  {/* User Dropdown */}
+                  {isUserMenuOpen && (
+                    <div className="absolute top-full right-0 mt-2 w-56 bg-suku-surface border border-suku-border rounded-lg shadow-lg overflow-hidden z-50">
+                      <div className="px-4 py-3 border-b border-suku-border">
+                        <p className="text-white font-medium">{user.firstName} {user.lastName}</p>
+                        <p className="text-gray-400 text-sm">{user.email}</p>
+                      </div>
+                      <button
+                        onClick={() => {
+                          navigate("/account");
+                          setIsUserMenuOpen(false);
+                        }}
+                        className="flex items-center w-full text-left px-4 py-3 text-white hover:bg-suku-red transition-colors duration-200"
+                      >
+                        <UserIcon className="w-4 h-4 mr-2" />
+                        Account Dashboard
+                      </button>
+                      <button
+                        onClick={() => logoutMutation.mutate()}
+                        disabled={logoutMutation.isPending}
+                        className="flex items-center w-full text-left px-4 py-3 text-white hover:bg-red-600 transition-colors duration-200"
+                      >
+                        <LogOut className="w-4 h-4 mr-2" />
+                        {logoutMutation.isPending ? "Logging out..." : "Logout"}
+                      </button>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
+
+                {/* Explore Dropdown */}
+                <div className="relative" ref={dropdownRef}>
+                  <Button 
+                    onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                    className="bg-suku-red hover:bg-suku-red-hover text-white px-6 py-2 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2"
+                  >
+                    Explore
+                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                  </Button>
+                  
+                  {/* Dropdown Menu */}
+                  {isDropdownOpen && (
+                    <div className="absolute top-full right-0 mt-2 w-48 bg-suku-surface border border-suku-border rounded-lg shadow-lg overflow-hidden z-50">
+                      <button
+                        onClick={() => {
+                          navigate("/penora");
+                          setIsDropdownOpen(false);
+                        }}
+                        className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
+                      >
+                        Try Penora
+                      </button>
+                      <button
+                        onClick={() => {
+                          navigate("/imagegene");
+                          setIsDropdownOpen(false);
+                        }}
+                        className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
+                      >
+                        Try ImageGene
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center space-x-4">
+                <a
+                  href="/api/auth/google"
+                  className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
+                >
+                  Login with Google
+                </a>
+                <div className="relative" ref={dropdownRef}>
+                  <Button 
+                    onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                    className="bg-suku-red hover:bg-suku-red-hover text-white px-6 py-2 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2"
+                  >
+                    Explore
+                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
+                  </Button>
+                  
+                  {/* Dropdown Menu */}
+                  {isDropdownOpen && (
+                    <div className="absolute top-full right-0 mt-2 w-48 bg-suku-surface border border-suku-border rounded-lg shadow-lg overflow-hidden z-50">
+                      <button
+                        onClick={() => {
+                          navigate("/penora");
+                          setIsDropdownOpen(false);
+                        }}
+                        className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
+                      >
+                        Try Penora
+                      </button>
+                      <button
+                        onClick={() => {
+                          navigate("/imagegene");
+                          setIsDropdownOpen(false);
+                        }}
+                        className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
+                      >
+                        Try ImageGene
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Apple-style Mobile menu button */}
@@ -188,12 +308,35 @@ export default function Navigation() {
               >
                 Contact
               </button>
-              <a
-                href="/api/login"
-                className="block w-full text-center px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium border border-suku-border rounded-lg mt-4"
-              >
-                Login
-              </a>
+              {user ? (
+                <div className="mt-4 space-y-2">
+                  <button
+                    onClick={() => {
+                      navigate("/account");
+                      setIsMenuOpen(false);
+                    }}
+                    className="flex items-center w-full text-left px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium border border-suku-border rounded-lg"
+                  >
+                    <UserIcon className="w-4 h-4 mr-2" />
+                    Account Dashboard
+                  </button>
+                  <button
+                    onClick={() => logoutMutation.mutate()}
+                    disabled={logoutMutation.isPending}
+                    className="flex items-center w-full text-left px-3 py-3 text-white hover:text-red-500 transition-colors duration-200 font-medium border border-red-600 rounded-lg"
+                  >
+                    <LogOut className="w-4 h-4 mr-2" />
+                    {logoutMutation.isPending ? "Logging out..." : "Logout"}
+                  </button>
+                </div>
+              ) : (
+                <a
+                  href="/api/auth/google"
+                  className="block w-full text-center px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium border border-suku-border rounded-lg mt-4"
+                >
+                  Login with Google
+                </a>
+              )}
               <div className="mt-4 space-y-2">
                 <Button 
                   onClick={() => {

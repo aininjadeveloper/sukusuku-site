@@ -10,14 +10,18 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (August 2025)
 
-- **Authentication System**: Implemented Replit Auth with Google login/signup functionality
-- **Database Integration**: Added PostgreSQL database with user authentication and session management
-- **User Management**: Created user authentication hooks and utilities for frontend integration
-- **Login/Logout**: Added login button to navigation and authentication flow
-- **Protected Routes**: Implemented authentication middleware for protected API endpoints
+- **Complete Authentication System**: Implemented Google OAuth with custom credentials for seamless login/signup
+- **Credit Management**: Added user credit tracking system for Penora (100 credits) and ImageGene (50 credits)
+- **Account Dashboard**: Created comprehensive user account page with profile info, credit tracking, and AI tool access
+- **Enhanced Navigation**: Updated navigation to show user avatar, account menu, and authentication status
+- **Database Schema**: Extended user table with credit fields and authentication tracking
+- **Token-based Integration**: Implemented auth token system for seamless Penora/ImageGene access without re-login
+- **User Interface**: Added avatar components, badges, and user-friendly account management interface
+- **API Endpoints**: Created credit management and token generation endpoints for AI tool integration
+- **Session Management**: Implemented secure session handling with PostgreSQL storage
 - **ImageGene Integration**: Added full ImageGene AI image generator integration with dedicated full-screen interface
 - **Navigation Updates**: Added "Try ImageGene" to main navigation (desktop and mobile)
-- **New Routes**: Created `/imagegene` route for full-screen ImageGene experience
+- **New Routes**: Created `/imagegene` and `/account` routes for full user experience
 - **Home Page Enhancement**: Added ImageGene showcase section with features and call-to-action
 - **Features Update**: Updated features section to highlight ImageGene availability
 - **Hostinger Builds**: Created cache-busted builds for deployment with ImageGene functionality
@@ -47,12 +51,15 @@ Preferred communication style: Simple, everyday language.
 - **Session Storage**: PostgreSQL-based session storage using connect-pg-simple
 
 ### Authentication and Authorization
-- **Replit Auth**: OpenID Connect authentication with Google login integration
-- **User Schema**: Complete user model with email, names, profile image, and timestamps
-- **Session Management**: PostgreSQL-based session storage with connect-pg-simple
-- **Database Storage**: User data stored in PostgreSQL with upsert operations
+- **Google OAuth**: Direct Google OAuth integration with custom client credentials for secure authentication
+- **User Schema**: Complete user model with email, names, profile image, credit tracking, and timestamps
+- **Credit System**: Built-in credit management for Penora (100 initial) and ImageGene (50 initial) with usage tracking
+- **Session Management**: PostgreSQL-based session storage with Passport.js and connect-pg-simple
+- **Account Dashboard**: Comprehensive user account interface with profile management and credit tracking
+- **Token Integration**: Seamless auth token system for Penora/ImageGene iframe integration without re-authentication
+- **Database Storage**: User data stored in PostgreSQL with upsert operations and credit management
 - **Protected Routes**: Authentication middleware for API endpoint protection
-- **Frontend Integration**: React hooks for authentication state management
+- **Frontend Integration**: React hooks for authentication state management with user avatars and account menus
 
 ### External Dependencies
 - **Database Provider**: Neon Database (serverless PostgreSQL)

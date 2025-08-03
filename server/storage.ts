@@ -12,6 +12,7 @@ export interface IStorage {
   // (IMPORTANT) these user operations are mandatory for Replit Auth.
   getUser(id: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
+  updateUserCredits(id: string, penoraCredits?: string, imagegeneCredits?: string): Promise<User | undefined>;
   // Other operations
 }
 
@@ -35,6 +36,19 @@ export class DatabaseStorage implements IStorage {
           updatedAt: new Date(),
         },
       })
+      .returning();
+    return user;
+  }
+
+  async updateUserCredits(id: string, penoraCredits?: string, imagegeneCredits?: string): Promise<User | undefined> {
+    const updateData: any = { updatedAt: new Date() };
+    if (penoraCredits !== undefined) updateData.penoraCredits = penoraCredits;
+    if (imagegeneCredits !== undefined) updateData.imagegeneCredits = imagegeneCredits;
+
+    const [user] = await db
+      .update(users)
+      .set(updateData)
+      .where(eq(users.id, id))
       .returning();
     return user;
   }

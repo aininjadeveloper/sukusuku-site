@@ -29,6 +29,10 @@ export const users = pgTable("users", {
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
+  penoraCredits: varchar("penora_credits").default("100"),
+  imagegeneCredits: varchar("imagegene_credits").default("50"),
+  totalCreditsUsed: varchar("total_credits_used").default("0"),
+  lastLoginAt: timestamp("last_login_at"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
