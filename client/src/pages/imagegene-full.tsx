@@ -5,7 +5,6 @@ import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { AuthGuard } from "@/components/auth-guard";
-import DemoImageGene from "@/components/demo-imagegene";
 
 interface AuthToken {
   token: string;
@@ -20,7 +19,7 @@ interface UserCredits {
 export default function ImageGeneFull() {
   const [, navigate] = useLocation();
   const { user } = useAuth();
-  const IMAGEGENE_URL = "https://imagegennow.replit.app/";
+  const IMAGEGENE_URL = "https://imagegennow.replit.app";
 
   const { data: authToken } = useQuery<AuthToken>({
     queryKey: ["/api/auth/token"],
@@ -86,9 +85,13 @@ export default function ImageGeneFull() {
             </Button>
           </div>
         </div>
-        <div className="w-full h-[calc(100vh-80px)] overflow-auto">
-          <DemoImageGene />
-        </div>
+        <iframe
+          src={authToken?.token ? `${IMAGEGENE_URL}?token=${authToken.token}` : IMAGEGENE_URL}
+          className="w-full h-[calc(100vh-80px)] border-0"
+          title="ImageGene App"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads allow-top-navigation allow-pointer-lock"
+        />
       </div>
     </AuthGuard>
   );

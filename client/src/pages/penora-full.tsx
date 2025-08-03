@@ -5,7 +5,6 @@ import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { AuthGuard } from "@/components/auth-guard";
-import DemoPenora from "@/components/demo-penora";
 
 interface AuthToken {
   token: string;
@@ -20,7 +19,8 @@ interface UserCredits {
 export default function PenoraFull() {
   const [, navigate] = useLocation();
   const { user } = useAuth();
-  const PENORA_WRITER_URL = "https://replit.com/ai";
+  // TODO: Replace with actual Penora deployment URL
+  const PENORA_WRITER_URL = "https://penora-ai-writer.replit.app";
 
   const { data: authToken } = useQuery<AuthToken>({
     queryKey: ["/api/auth/token"],
@@ -86,9 +86,13 @@ export default function PenoraFull() {
             </Button>
           </div>
         </div>
-        <div className="w-full h-[calc(100vh-80px)] overflow-auto">
-          <DemoPenora />
-        </div>
+        <iframe
+          src={authToken?.token ? `${PENORA_WRITER_URL}?token=${authToken.token}` : PENORA_WRITER_URL}
+          className="w-full h-[calc(100vh-80px)] border-0"
+          title="Penora App"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-top-navigation allow-pointer-lock"
+        />
       </div>
     </AuthGuard>
   );
