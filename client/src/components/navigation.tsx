@@ -218,12 +218,12 @@ export default function Navigation() {
               </div>
             ) : (
               <div className="flex items-center space-x-4">
-                <a
-                  href="/api/auth/google"
+                <button
+                  onClick={() => navigate("/login")}
                   className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
                 >
-                  Signup or Login
-                </a>
+                  Login
+                </button>
                 <div className="relative" ref={dropdownRef}>
                   <Button 
                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
@@ -236,20 +236,24 @@ export default function Navigation() {
                   {/* Dropdown Menu */}
                   {isDropdownOpen && (
                     <div className="absolute top-full right-0 mt-2 w-64 bg-suku-surface border border-suku-border rounded-lg shadow-lg overflow-hidden z-50">
-                      <a
-                        href="/api/auth/google"
+                      <button
+                        onClick={() => {
+                          navigate("/login");
+                          setIsDropdownOpen(false);
+                        }}
                         className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
-                        onClick={() => setIsDropdownOpen(false)}
                       >
-                        Signup or Login to Try Penora
-                      </a>
-                      <a
-                        href="/api/auth/google"
+                        Login to Try Penora
+                      </button>
+                      <button
+                        onClick={() => {
+                          navigate("/login");
+                          setIsDropdownOpen(false);
+                        }}
                         className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
-                        onClick={() => setIsDropdownOpen(false)}
                       >
-                        Signup or Login to Try ImageGene
-                      </a>
+                        Login to Try ImageGene
+                      </button>
                     </div>
                   )}
                 </div>

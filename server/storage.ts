@@ -1,19 +1,28 @@
 import {
   users,
+  authTokens,
   type User,
   type UpsertUser,
+  type AuthToken,
+  type InsertAuthToken,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
   // User operations
   // (IMPORTANT) these user operations are mandatory for Replit Auth.
   getUser(id: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
   upsertUser(user: UpsertUser): Promise<User>;
-  updateUserCredits(id: string, penoraCredits?: string, imagegeneCredits?: string): Promise<User | undefined>;
-  // Other operations
+  updateUserCredits(id: string, penoraCredits?: number, imagegeneCredits?: number): Promise<User | undefined>;
+  
+  // Token operations
+  createAuthToken(token: InsertAuthToken): Promise<AuthToken>;
+  getAuthToken(token: string): Promise<AuthToken | undefined>;
+  deleteAuthToken(token: string): Promise<void>;
+  deleteUserTokens(userId: string, type?: string): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -54,9 +63,9 @@ export class DatabaseStorage implements IStorage {
           .insert(users)
           .values({
             ...userData,
-            penoraCredits: '100',
-            imagegeneCredits: '50',
-            totalCreditsUsed: '0',
+            penoraCredits: 100,
+            imagegeneCredits: 50,
+            totalCreditsUsed: 0,
             lastLoginAt: new Date(),
           })
           .returning();
@@ -68,7 +77,7 @@ export class DatabaseStorage implements IStorage {
     }
   }
 
-  async updateUserCredits(id: string, penoraCredits?: string, imagegeneCredits?: string): Promise<User | undefined> {
+  async updateUserCredits(id: string, penoraCredits?: number, imagegeneCredits?: number): Promise<User | undefined> {
     const updateData: any = { updatedAt: new Date() };
     if (penoraCredits !== undefined) updateData.penoraCredits = penoraCredits;
     if (imagegeneCredits !== undefined) updateData.imagegeneCredits = imagegeneCredits;
@@ -81,7 +90,33 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  // Other operations
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.email, email));
+    return user;
+  }
+
+  // Token operations
+  async createAuthToken(tokenData: InsertAuthToken): Promise<AuthToken> {
+    const [token] = await db.insert(authTokens).values(tokenData).returning();
+    return token;
+  }
+
+  async getAuthToken(token: string): Promise<AuthToken | undefined> {
+    const [tokenRecord] = await db.select().from(authTokens).where(eq(authTokens.token, token));
+    return tokenRecord;
+  }
+
+  async deleteAuthToken(token: string): Promise<void> {
+    await db.delete(authTokens).where(eq(authTokens.token, token));
+  }
+
+  async deleteUserTokens(userId: string, type?: string): Promise<void> {
+    if (type) {
+      await db.delete(authTokens).where(and(eq(authTokens.userId, userId), eq(authTokens.type, type)));
+    } else {
+      await db.delete(authTokens).where(eq(authTokens.userId, userId));
+    }
+  }
 }
 
 export const storage = new DatabaseStorage();

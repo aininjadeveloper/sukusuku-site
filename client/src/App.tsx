@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import Home from "@/pages/home";
 import Account from "@/pages/account";
+import Login from "@/pages/login";
 import NotFound from "@/pages/not-found";
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsConditions from "@/pages/terms-conditions";
@@ -21,6 +22,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/account" component={Account} />
+      <Route path="/login" component={Login} />
       <Route path="/penora" component={PenoraFull} />
       <Route path="/imagegene" component={ImageGeneFull} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />

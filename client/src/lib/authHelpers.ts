@@ -16,7 +16,7 @@ export const useAuthenticatedNavigation = () => {
       });
       
       setTimeout(() => {
-        window.location.href = "/api/auth/google";
+        window.location.href = "/login";
       }, 1500);
       return;
     }
