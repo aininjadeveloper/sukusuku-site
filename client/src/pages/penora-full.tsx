@@ -5,6 +5,7 @@ import { useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 import { AuthGuard } from "@/components/auth-guard";
+import DemoPenora from "@/components/demo-penora";
 
 interface AuthToken {
   token: string;
@@ -85,13 +86,9 @@ export default function PenoraFull() {
             </Button>
           </div>
         </div>
-        <iframe
-          src={authToken?.token ? `${PENORA_WRITER_URL}?token=${authToken.token}` : PENORA_WRITER_URL}
-          className="w-full h-[calc(100vh-80px)] border-0"
-          title="Penora App"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-        />
+        <div className="w-full h-[calc(100vh-80px)] overflow-auto">
+          <DemoPenora />
+        </div>
       </div>
     </AuthGuard>
   );
