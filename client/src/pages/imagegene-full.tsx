@@ -19,7 +19,7 @@ interface UserCredits {
 export default function ImageGeneFull() {
   const [, navigate] = useLocation();
   const { user } = useAuth();
-  const IMAGEGENE_URL = "https://486fffeb-92e0-4cda-8ffe-619439b225e6-00-3q9rdr62mq90j.picard.replit.dev/";
+  const IMAGEGENE_URL = "https://imagegennow.replit.app/";
 
   const { data: authToken } = useQuery<AuthToken>({
     queryKey: ["/api/auth/token"],
