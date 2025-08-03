@@ -63,13 +63,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       res.json({
-        penoraCredits: user.penoraCredits || "0",
-        imagegeneCredits: user.imagegeneCredits || "0",
+        penoraCredits: user.penoraCredits || "100",
+        imagegeneCredits: user.imagegeneCredits || "50",
         totalCreditsUsed: user.totalCreditsUsed || "0"
       });
     } catch (error) {
       console.error("Error fetching credits:", error);
       res.status(500).json({ message: "Failed to fetch credits" });
+    }
+  });
+
+  // Generate auth token for iframe integration
+  app.get('/api/auth/token', async (req: any, res) => {
+    try {
+      const user = req.user;
+      if (!user) {
+        return res.status(401).json({ message: "Unauthorized" });
+      }
+      
+      // Generate a simple token with user info (in production, use proper JWT)
+      const token = Buffer.from(JSON.stringify({
+        userId: user.id,
+        email: user.email,
+        timestamp: Date.now()
+      })).toString('base64');
+      
+      res.json({ token });
+    } catch (error) {
+      console.error("Error generating auth token:", error);
+      res.status(500).json({ message: "Failed to generate auth token" });
     }
   });
 
