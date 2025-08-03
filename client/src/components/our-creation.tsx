@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Target, Eye, Heart, Building2, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Target, Eye, Heart, Building2, MapPin } from "lucide-react";
 
 export default function OurCreation() {
   const scrollToSection = (sectionId: string) => {
@@ -95,15 +95,7 @@ export default function OurCreation() {
                   </div>
                 </div>
                 
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">
-                    <Phone className="w-6 h-6 text-suku-red" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-suku-black">Contact</h4>
-                    <p className="text-gray-600">+91 786 927 6001</p>
-                  </div>
-                </div>
+
                 
                 <div className="flex items-center space-x-4">
                   <div className="w-12 h-12 bg-red-50 rounded-lg flex items-center justify-center">

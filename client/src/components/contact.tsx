@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Zap, Globe, MapPin, Phone } from "lucide-react";
+import { Mail, Zap, Globe, MapPin } from "lucide-react";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -135,24 +135,7 @@ export default function Contact() {
                 </CardContent>
               </Card>
 
-              <Card className="bg-suku-surface-light rounded-2xl border border-suku-border shadow-sm">
-                <CardContent className="p-6">
-                  <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-red-900/20 border border-red-500/30 rounded-xl flex items-center justify-center">
-                      <Phone className="w-6 h-6 text-suku-red" />
-                    </div>
-                    <div>
-                      <div className="font-semibold text-white mb-1">Call Us</div>
-                      <a
-                        href="tel:+917869276001"
-                        className="text-suku-red hover:text-red-400 transition-colors duration-200 font-medium"
-                      >
-                        +91 786 927 6001
-                      </a>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
+
 
               <Card className="bg-suku-surface-light rounded-2xl border border-suku-border shadow-sm">
                 <CardContent className="p-6">
