@@ -25,9 +25,12 @@ export function setupGoogleAuth(app: Express) {
         lastLoginAt: new Date(),
       };
 
+      console.log('Google Auth - Processing user:', userData.email);
       const user = await storage.upsertUser(userData);
+      console.log('Google Auth - User upserted successfully:', user.id);
       return done(null, user);
     } catch (error) {
+      console.error('Google Auth - Error:', error);
       return done(error as Error, undefined);
     }
   }));

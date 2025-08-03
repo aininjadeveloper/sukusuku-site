@@ -26,18 +26,46 @@ export class DatabaseStorage implements IStorage {
   }
 
   async upsertUser(userData: UpsertUser): Promise<User> {
-    const [user] = await db
-      .insert(users)
-      .values(userData)
-      .onConflictDoUpdate({
-        target: users.id,
-        set: {
-          ...userData,
-          updatedAt: new Date(),
-        },
-      })
-      .returning();
-    return user;
+    try {
+      // First try to find existing user by email or id
+      let existingUser = null;
+      if (userData.email) {
+        [existingUser] = await db.select().from(users).where(eq(users.email, userData.email));
+      }
+      if (!existingUser && userData.id) {
+        [existingUser] = await db.select().from(users).where(eq(users.id, userData.id));
+      }
+
+      if (existingUser) {
+        // Update existing user
+        const [updatedUser] = await db
+          .update(users)
+          .set({
+            ...userData,
+            updatedAt: new Date(),
+            lastLoginAt: new Date(),
+          })
+          .where(eq(users.id, existingUser.id))
+          .returning();
+        return updatedUser;
+      } else {
+        // Create new user with default credits
+        const [newUser] = await db
+          .insert(users)
+          .values({
+            ...userData,
+            penoraCredits: '100',
+            imagegeneCredits: '50',
+            totalCreditsUsed: '0',
+            lastLoginAt: new Date(),
+          })
+          .returning();
+        return newUser;
+      }
+    } catch (error) {
+      console.error('Error in upsertUser:', error);
+      throw error;
+    }
   }
 
   async updateUserCredits(id: string, penoraCredits?: string, imagegeneCredits?: string): Promise<User | undefined> {
