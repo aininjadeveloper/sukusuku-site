@@ -19,8 +19,7 @@ interface UserCredits {
 export default function PenoraFull() {
   const [, navigate] = useLocation();
   const { user } = useAuth();
-  // TODO: Replace with actual Penora deployment URL
-  const PENORA_WRITER_URL = "https://penora-ai-writer.replit.app";
+  const PENORA_WRITER_URL = "https://e1e07499-d292-4451-b55b-9647412a4052-00-3cl7v3i6gfvjy.spock.replit.dev";
 
   const { data: authToken } = useQuery<AuthToken>({
     queryKey: ["/api/auth/token"],

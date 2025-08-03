@@ -13,7 +13,7 @@ import {
 
 export default function PenoraWriter() {
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const PENORA_WRITER_URL = "https://e1e07499-d292-4451-b55b-9647412a4052-00-3cl7v3i6gfvjy.spock.replit.dev/";
+  const PENORA_WRITER_URL = "https://e1e07499-d292-4451-b55b-9647412a4052-00-3cl7v3i6gfvjy.spock.replit.dev";
 
   const openInNewTab = () => {
     window.open(PENORA_WRITER_URL, '_blank');

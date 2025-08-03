@@ -34,7 +34,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Set secure HTTP-only cookie
       res.cookie('auth_token', token, {
         httpOnly: true,
-        secure: true,
+        secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
         maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
       });
@@ -72,7 +72,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Set secure HTTP-only cookie
       res.cookie('auth_token', token, {
         httpOnly: true,
-        secure: true,
+        secure: process.env.NODE_ENV === 'production',
         sameSite: 'strict',
         maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
       });
