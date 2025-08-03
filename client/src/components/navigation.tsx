@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Logo from "@/components/logo";
 import { useLocation } from "wouter";
@@ -7,7 +7,9 @@ import { useLocation } from "wouter";
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [, navigate] = useLocation();
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,6 +18,17 @@ export default function Navigation() {
 
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   const scrollToSection = (sectionId: string) => {
@@ -71,12 +84,6 @@ export default function Navigation() {
                 Features
               </button>
               <button 
-                onClick={() => navigate("/imagegene")}
-                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
-              >
-                Try ImageGene
-              </button>
-              <button 
                 onClick={() => scrollToSection("use-cases")}
                 className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
@@ -91,14 +98,39 @@ export default function Navigation() {
             </div>
           </div>
 
-          {/* Apple-style CTA Button */}
-          <div className="hidden md:block">
+          {/* Apple-style Explore Dropdown */}
+          <div className="hidden md:block relative" ref={dropdownRef}>
             <Button 
-              onClick={() => navigate("/penora")}
-              className="bg-suku-red hover:bg-suku-red-hover text-white px-6 py-2 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5"
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+              className="bg-suku-red hover:bg-suku-red-hover text-white px-6 py-2 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex items-center gap-2"
             >
-              Try Penora
+              Explore
+              <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} />
             </Button>
+            
+            {/* Dropdown Menu */}
+            {isDropdownOpen && (
+              <div className="absolute top-full right-0 mt-2 w-48 bg-suku-surface border border-suku-border rounded-lg shadow-lg overflow-hidden z-50">
+                <button
+                  onClick={() => {
+                    navigate("/penora");
+                    setIsDropdownOpen(false);
+                  }}
+                  className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
+                >
+                  Try Penora
+                </button>
+                <button
+                  onClick={() => {
+                    navigate("/imagegene");
+                    setIsDropdownOpen(false);
+                  }}
+                  className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
+                >
+                  Try ImageGene
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Apple-style Mobile menu button */}
@@ -137,12 +169,6 @@ export default function Navigation() {
                 Features
               </button>
               <button 
-                onClick={() => navigate("/imagegene")}
-                className="block w-full text-left px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium"
-              >
-                Try ImageGene
-              </button>
-              <button 
                 onClick={() => scrollToSection("use-cases")}
                 className="block w-full text-left px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
@@ -154,12 +180,27 @@ export default function Navigation() {
               >
                 Contact
               </button>
-              <Button 
-                onClick={() => navigate("/penora")}
-                className="mt-4 w-full bg-suku-red hover:bg-suku-red-hover text-white px-6 py-3 rounded-lg font-medium transition-all duration-200"
-              >
-                Try Penora
-              </Button>
+              <div className="mt-4 space-y-2">
+                <Button 
+                  onClick={() => {
+                    navigate("/penora");
+                    setIsMenuOpen(false);
+                  }}
+                  className="w-full bg-suku-red hover:bg-suku-red-hover text-white px-6 py-3 rounded-lg font-medium transition-all duration-200"
+                >
+                  Try Penora
+                </Button>
+                <Button 
+                  onClick={() => {
+                    navigate("/imagegene");
+                    setIsMenuOpen(false);
+                  }}
+                  variant="outline"
+                  className="w-full border-suku-border text-white hover:bg-suku-red hover:text-white hover:border-suku-red px-6 py-3 rounded-lg font-medium transition-all duration-200"
+                >
+                  Try ImageGene
+                </Button>
+              </div>
             </div>
           </div>
         )}
