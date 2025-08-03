@@ -3,9 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Sparkles, Book, Film, Users, Zap } from "lucide-react";
 import { useLocation } from "wouter";
+import { useAuthenticatedNavigation } from "@/lib/authHelpers";
 
 export default function Penora() {
   const [, navigate] = useLocation();
+  const { navigateWithAuth, isAuthenticated } = useAuthenticatedNavigation();
   
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -89,10 +91,10 @@ export default function Penora() {
 
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button 
-                    onClick={() => scrollToSection("penora-writer")}
+                    onClick={() => navigateWithAuth("/penora", "Penora")}
                     className="bg-suku-red text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center group"
                   >
-                    Try Penora
+                    {isAuthenticated ? "Try Penora" : "Signup or Login to Try Penora"}
                     <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
                   </Button>
                 </div>
@@ -102,7 +104,7 @@ export default function Penora() {
               <div className="bg-gradient-to-br from-red-50 to-gray-50 p-8 lg:p-12 flex items-center justify-center">
                 <div className="text-center">
                   <Button
-                    onClick={() => navigate("/penora")}
+                    onClick={() => navigateWithAuth("/penora", "Penora")}
                     className="w-32 h-32 bg-suku-red rounded-3xl flex items-center justify-center mb-6 shadow-lg transform rotate-3 hover:rotate-0 transition-all duration-300 hover:shadow-xl hover:bg-red-700"
                   >
                     <Book className="w-16 h-16 text-white" />

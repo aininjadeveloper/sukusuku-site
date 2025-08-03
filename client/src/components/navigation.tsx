@@ -222,7 +222,7 @@ export default function Navigation() {
                   href="/api/auth/google"
                   className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
                 >
-                  Login with Google
+                  Signup or Login
                 </a>
                 <div className="relative" ref={dropdownRef}>
                   <Button 
@@ -235,25 +235,21 @@ export default function Navigation() {
                   
                   {/* Dropdown Menu */}
                   {isDropdownOpen && (
-                    <div className="absolute top-full right-0 mt-2 w-48 bg-suku-surface border border-suku-border rounded-lg shadow-lg overflow-hidden z-50">
-                      <button
-                        onClick={() => {
-                          navigate("/penora");
-                          setIsDropdownOpen(false);
-                        }}
+                    <div className="absolute top-full right-0 mt-2 w-64 bg-suku-surface border border-suku-border rounded-lg shadow-lg overflow-hidden z-50">
+                      <a
+                        href="/api/auth/google"
                         className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
+                        onClick={() => setIsDropdownOpen(false)}
                       >
-                        Try Penora
-                      </button>
-                      <button
-                        onClick={() => {
-                          navigate("/imagegene");
-                          setIsDropdownOpen(false);
-                        }}
+                        Signup or Login to Try Penora
+                      </a>
+                      <a
+                        href="/api/auth/google"
                         className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
+                        onClick={() => setIsDropdownOpen(false)}
                       >
-                        Try ImageGene
-                      </button>
+                        Signup or Login to Try ImageGene
+                      </a>
                     </div>
                   )}
                 </div>
