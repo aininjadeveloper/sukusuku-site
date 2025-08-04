@@ -1,18 +1,26 @@
-# PENORA AUTHENTICATION FIX
+# URGENT: PENORA USER DATA FIX
 
-## PROBLEM DESCRIPTION
-Penora app needs to properly receive and display user authentication data from sukusuku.ai main website.
+## EXACT ISSUE
+Penora shows "sukusuku_user" and "user@sukusuku.ai" instead of real user data from sukusuku.ai
 
-## COMPLETE FIX FOR PENORA APP
+## COMPLETE SOLUTION - COPY THIS CODE EXACTLY
 
-Copy and paste this code into your Penora app:
+## STEP 1: FIND YOUR USER COMPONENT FILE
 
-## STEP 1: Add this authentication handler to your main Penora component (App.jsx or similar):
+Look for the file that contains:
+- "sukusuku_user" 
+- "user@sukusuku.ai"
+- "192 Credits"
+- Account Info section
+
+This is likely App.js, UserProfile.js, or Header.js
+
+## STEP 2: REPLACE THE ENTIRE USER HANDLING CODE WITH THIS:
 
 ```javascript
 import React, { useState, useEffect } from 'react';
 
-// JWT Token Decoder Function
+// COPY THIS EXACT FUNCTION
 function decodeJWT(token) {
   try {
     const base64Url = token.split('.')[1];
@@ -22,26 +30,25 @@ function decodeJWT(token) {
     }).join(''));
     return JSON.parse(jsonPayload);
   } catch (error) {
-    console.error('Penora JWT decode error:', error);
+    console.error('Penora JWT error:', error);
     return null;
   }
 }
 
-// ADD THIS TO YOUR MAIN PENORA COMPONENT
+// REPLACE YOUR USER STATE WITH THIS
 const [userInfo, setUserInfo] = useState({
-  userId: null,
   email: 'user@sukusuku.ai',
   firstName: 'sukusuku',
   lastName: 'user',
-  penoraCredits: 192,
-  profileImageUrl: null
+  penoraCredits: 192
 });
 
-// ADD THIS useEffect HOOK
+// REPLACE YOUR useEffect WITH THIS EXACT CODE
 useEffect(() => {
-  console.log('Penora: Initializing authentication...');
+  console.log('🔍 Penora: Starting user authentication...');
+  console.log('🔗 Current URL:', window.location.href);
   
-  // Method 1: Check URL parameters for token and user data
+  // Get all URL parameters
   const urlParams = new URLSearchParams(window.location.search);
   const token = urlParams.get('token');
   const userId = urlParams.get('user_id');
@@ -49,112 +56,112 @@ useEffect(() => {
   const firstName = urlParams.get('first_name');
   const lastName = urlParams.get('last_name');
   
-  // If we have direct URL parameters, use them
-  if (userId || email || firstName) {
-    console.log('Penora: Using URL parameters for user data');
-    const newUserData = {
-      userId: userId || null,
+  console.log('📋 URL Parameters:', {
+    token: token ? 'Found' : 'None',
+    userId,
+    email,
+    firstName,
+    lastName
+  });
+  
+  // PRIORITY 1: Use URL parameters if available
+  if (email || firstName || lastName) {
+    const userData = {
       email: email || 'user@sukusuku.ai',
       firstName: firstName || 'sukusuku',
       lastName: lastName || 'user',
-      penoraCredits: 192,
-      profileImageUrl: null
+      penoraCredits: 192
     };
-    
-    console.log('Penora: Setting user data from URL:', newUserData);
-    setUserInfo(newUserData);
-    
-    // Store in sessionStorage
-    sessionStorage.setItem('penora_user_data', JSON.stringify(newUserData));
-    if (token) {
-      sessionStorage.setItem('penora_auth_token', token);
-    }
+    console.log('✅ Using URL parameters:', userData);
+    setUserInfo(userData);
+    sessionStorage.setItem('penora_user', JSON.stringify(userData));
     return;
   }
   
-  // Method 2: If we have a JWT token, decode it
+  // PRIORITY 2: Decode JWT token
   if (token) {
-    console.log('Penora: Found JWT token, decoding...');
+    console.log('🔐 Decoding JWT token...');
     const decoded = decodeJWT(token);
-    console.log('Penora: Decoded token data:', decoded);
+    console.log('📊 Decoded data:', decoded);
     
     if (decoded && decoded.email) {
-      const newUserData = {
-        userId: decoded.userId || decoded.sub || null,
+      const userData = {
         email: decoded.email,
         firstName: decoded.firstName || 'sukusuku',
         lastName: decoded.lastName || 'user',
-        penoraCredits: decoded.penoraCredits || 192,
-        profileImageUrl: decoded.profileImageUrl || null
+        penoraCredits: decoded.penoraCredits || 192
       };
-      
-      console.log('Penora: Setting user data from JWT:', newUserData);
-      setUserInfo(newUserData);
-      
-      // Store in sessionStorage
-      sessionStorage.setItem('penora_user_data', JSON.stringify(newUserData));
-      sessionStorage.setItem('penora_auth_token', token);
+      console.log('✅ Using JWT data:', userData);
+      setUserInfo(userData);
+      sessionStorage.setItem('penora_user', JSON.stringify(userData));
       return;
     }
   }
   
-  // Method 3: Check sessionStorage for existing data
-  const storedUserData = sessionStorage.getItem('penora_user_data');
-  if (storedUserData) {
+  // PRIORITY 3: Check stored data
+  const stored = sessionStorage.getItem('penora_user');
+  if (stored) {
     try {
-      const userData = JSON.parse(storedUserData);
-      console.log('Penora: Loaded user data from storage:', userData);
+      const userData = JSON.parse(stored);
+      console.log('💾 Using stored data:', userData);
       setUserInfo(userData);
-    } catch (error) {
-      console.error('Penora: Error parsing stored user data:', error);
-    }
-  }
-  
-  // Method 4: Check sukusuku sessionStorage (cross-app data)
-  const sukusukuUserData = sessionStorage.getItem('sukusuku_user_data');
-  if (sukusukuUserData) {
-    try {
-      const userData = JSON.parse(sukusukuUserData);
-      console.log('Penora: Using sukusuku user data:', userData);
-      const newUserData = {
-        userId: userData.userId || userData.id || null,
-        email: userData.email || 'user@sukusuku.ai',
-        firstName: userData.firstName || 'sukusuku',
-        lastName: userData.lastName || 'user',
-        penoraCredits: userData.penoraCredits || 192,
-        profileImageUrl: userData.profileImageUrl || null
-      };
-      setUserInfo(newUserData);
-    } catch (error) {
-      console.error('Penora: Error parsing sukusuku user data:', error);
+    } catch (e) {
+      console.error('❌ Storage error:', e);
     }
   }
 }, []);
 ```
 
-## STEP 2: Replace ALL user display elements with these variables:
+## STEP 3: FIND AND REPLACE THESE EXACT TEXT STRINGS:
+
+Search for these in your Penora code and replace them:
 
 ```javascript
-// REPLACE any hardcoded "sukusuku_user" with:
+// FIND "sukusuku_user" and REPLACE with:
 {userInfo.firstName}_{userInfo.lastName}
 
-// REPLACE any hardcoded "user@sukusuku.ai" with:
+// FIND "user@sukusuku.ai" and REPLACE with:
 {userInfo.email}
 
-// REPLACE any hardcoded credit numbers with:
-{userInfo.penoraCredits}
-
-// FOR USER AVATAR/PROFILE DISPLAY:
-{userInfo.profileImageUrl ? (
-  <img src={userInfo.profileImageUrl} alt="Profile" className="w-8 h-8 rounded-full" />
-) : (
-  <div className="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white text-sm font-medium">
-    {userInfo.firstName?.[0] || 'S'}{userInfo.lastName?.[0] || 'U'}
-  </div>
-)}
-
-// FOR FULL USER NAME DISPLAY:
+// FIND "Sukusuku.ai user" and REPLACE with:
 {userInfo.firstName} {userInfo.lastName}
+
+// FIND "192" (credits) and REPLACE with:
+{userInfo.penoraCredits}
+```
+
+## STEP 4: SPECIFIC COMPONENT FIXES
+
+For the Account Info section, replace the content with:
+
+```javascript
+<div className="account-info">
+  <div className="user-avatar">
+    <div className="w-16 h-16 rounded-full bg-blue-500 flex items-center justify-center text-white text-xl font-bold">
+      {userInfo.firstName?.[0] || 'S'}{userInfo.lastName?.[0] || 'U'}
+    </div>
+  </div>
+  
+  <h3 className="user-name">{userInfo.firstName}_{userInfo.lastName}</h3>
+  <p className="user-email">{userInfo.email}</p>
+  <p className="user-type">{userInfo.firstName} {userInfo.lastName}</p>
+  
+  <div className="credits-display">
+    <span className="credits-number">{userInfo.penoraCredits}</span>
+    <span className="credits-label">Credits Remaining</span>
+  </div>
+</div>
+```
+
+## STEP 5: HEADER/NAVIGATION FIX
+
+For the top navigation, replace with:
+
+```javascript
+<div className="user-section">
+  <span className="user-credits">{userInfo.penoraCredits} Credits</span>
+  <span className="user-name">{userInfo.firstName}_{userInfo.lastName}</span>
+</div>
 ```
 
 ## STEP 3: Update your header/navigation component:
