@@ -84,26 +84,56 @@ useEffect(() => {
 }, []);
 ```
 
-## 2. Update your user display components:
+## STEP 2: Replace ALL user display text with these EXACT variables:
+
+Find these specific text elements in your ImageGene app and replace them:
 
 ```javascript
-// Replace wherever you show user email with:
-{userInfo.email}
+// REPLACE "data-component-name" WITH:
+{user.firstName} {user.lastName}
 
-// Replace wherever you show user name with:
-{userInfo.firstName} {userInfo.lastName}
+// REPLACE "user@sukusuku.ai" WITH:
+{user.email}
 
-// Replace wherever you show credits with:
-{userInfo.imagegeneCredits} credits
+// REPLACE any hardcoded credit numbers WITH:
+{user.imagegeneCredits} credits
 
-// For user avatar/profile image:
-{userInfo.profileImageUrl ? (
-  <img src={userInfo.profileImageUrl} alt="Profile" className="w-8 h-8 rounded-full" />
+// FOR USER AVATAR/PROFILE PICTURE, USE:
+{user.profileImageUrl ? (
+  <img src={user.profileImageUrl} alt="Profile" className="w-8 h-8 rounded-full" />
 ) : (
-  <div className="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white text-sm">
-    {userInfo.firstName?.[0]}{userInfo.lastName?.[0]}
+  <div className="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white text-sm font-medium">
+    {user.firstName?.[0] || 'U'}{user.lastName?.[0] || ''}
   </div>
 )}
+```
+
+## STEP 3: Find the dropdown menu component and replace the content:
+
+```javascript
+// REPLACE the dropdown menu content with:
+<div className="dropdown-menu">
+  <div className="px-4 py-3 border-b border-gray-200">
+    <p className="font-medium text-gray-900">{user.firstName} {user.lastName}</p>
+    <p className="text-sm text-gray-500">{user.email}</p>
+    <div className="flex items-center mt-1">
+      <span className="text-sm text-purple-600 font-medium">{user.imagegeneCredits}</span>
+      <span className="text-sm text-gray-500 ml-1">credits</span>
+    </div>
+  </div>
+  <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+    Profile
+  </button>
+  <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+    Buy Credits
+  </button>
+  <button className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+    All Apps
+  </button>
+  <button className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100">
+    Sign Out
+  </button>
+</div>
 ```
 
 ## 3. Update your dropdown/profile menu component:
