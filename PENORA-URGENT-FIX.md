@@ -167,3 +167,8 @@ The user data is already being sent correctly from sukusuku.ai. This fix will ma
 - "sukusuku_user" → "developer_aim"
 - "user@sukusuku.ai" → "developeraimw@gmail.com"
 - "Sukusuku.ai user" → "developer aim"
+
+## UPDATED PENORA URL:
+Use this new Penora app URL: https://penora-writer-developeraim.replit.app
+
+This fix should be applied to the Penora app at the new domain.

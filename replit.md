@@ -25,6 +25,7 @@ Preferred communication style: Simple, everyday language.
 - **Home Page Enhancement**: Added ImageGene showcase section with features and call-to-action
 - **Features Update**: Updated features section to highlight ImageGene availability
 - **Hostinger Builds**: Created cache-busted builds for deployment with ImageGene functionality
+- **Penora URL Update**: Updated Penora integration to use new domain https://penora-writer-developeraim.replit.app
 
 ## System Architecture
 
