@@ -138,9 +138,25 @@ export class AuthService {
   }
 
   // Generate app-specific token for Penora/ImageGene
-  static generateAppToken(userId: string, appName: string): string {
+  static async generateAppToken(userId: string, appName: string): Promise<string> {
+    // Get user details for the token
+    const [user] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+    if (!user) {
+      throw new Error('User not found');
+    }
+
     return jwt.sign(
-      { userId, appName, iat: Date.now() },
+      { 
+        userId: user.id,
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        profileImageUrl: user.profileImageUrl,
+        penoraCredits: user.penoraCredits || 100,
+        imagegeneCredits: user.imagegeneCredits || 50,
+        appName, 
+        iat: Date.now() 
+      },
       JWT_SECRET,
       { expiresIn: '1h' } // Shorter expiry for app tokens
     );

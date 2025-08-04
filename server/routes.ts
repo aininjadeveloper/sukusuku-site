@@ -238,7 +238,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       // Generate proper JWT token for app integration
-      const token = AuthService.generateAppToken(userId, 'general');
+      const token = await AuthService.generateAppToken(userId, 'general');
       
       res.json({ token });
     } catch (error) {
@@ -268,7 +268,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: 'Invalid app name' });
       }
       
-      const appToken = AuthService.generateAppToken(userId, appName);
+      const appToken = await AuthService.generateAppToken(userId, appName);
       res.json({ token: appToken });
     } catch (error) {
       console.error("Error generating app token:", error);
@@ -293,30 +293,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Generate auth token for Penora/ImageGene integration
-  app.get("/api/auth/token", async (req: any, res) => {
-    try {
-      const user = req.user;
-      if (!user) {
-        return res.status(401).json({ message: "Unauthorized" });
-      }
 
-      // Create a simple token with user info for iframe apps
-      const token = Buffer.from(JSON.stringify({
-        userId: user.id,
-        email: user.email,
-        name: `${user.firstName || ''} ${user.lastName || ''}`.trim(),
-        penoraCredits: user.penoraCredits || "0",
-        imagegeneCredits: user.imagegeneCredits || "0",
-        timestamp: Date.now()
-      })).toString('base64');
-
-      res.json({ token });
-    } catch (error) {
-      console.error("Error generating token:", error);
-      res.status(500).json({ message: "Failed to generate token" });
-    }
-  });
 
   const httpServer = createServer(app);
   return httpServer;
