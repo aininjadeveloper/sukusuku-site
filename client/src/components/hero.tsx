@@ -32,19 +32,19 @@ export default function Hero() {
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-20">
           <Button 
-            onClick={() => scrollToSection("penora")}
+            onClick={() => scrollToSection("features")}
             className="bg-suku-red hover:bg-suku-red-hover text-white px-8 py-3 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex items-center group"
           >
-            Start Creating with Penora
+            Explore Features
             <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
           </Button>
           
           <Button 
-            onClick={() => scrollToSection("features")}
+            onClick={() => scrollToSection("use-cases")}
             variant="outline"
             className="px-8 py-3 rounded-lg font-medium border border-suku-border text-white hover:bg-white hover:text-suku-black transition-all duration-200"
           >
-            Explore Features
+            View Use Cases
           </Button>
         </div>
 
