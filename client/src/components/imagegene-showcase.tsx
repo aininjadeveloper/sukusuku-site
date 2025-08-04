@@ -83,7 +83,7 @@ export default function ImageGeneShowcase() {
                     onClick={() => navigateWithAuth("/imagegene", "ImageGene")}
                     className="bg-suku-red text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center group"
                   >
-                    {isAuthenticated ? "Try ImageGene" : "Signup or Login to Try ImageGene"}
+                    {isAuthenticated ? "Try ImageGene" : "Try ImageGene"}
                     <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
                   </Button>
                 </div>

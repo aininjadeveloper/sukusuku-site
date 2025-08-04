@@ -250,7 +250,7 @@ export default function Navigation() {
                         }}
                         className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
                       >
-                        Login to Try Penora
+                        Try Penora
                       </button>
                       <button
                         onClick={() => {
@@ -259,7 +259,7 @@ export default function Navigation() {
                         }}
                         className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
                       >
-                        Login to Try ImageGene
+                        Try ImageGene
                       </button>
                     </div>
                   )}

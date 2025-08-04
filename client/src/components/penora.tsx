@@ -94,7 +94,7 @@ export default function Penora() {
                     onClick={() => navigateWithAuth("/penora", "Penora")}
                     className="bg-suku-red text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-red-700 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center group"
                   >
-                    {isAuthenticated ? "Try Penora" : "Signup or Login to Try Penora"}
+                    {isAuthenticated ? "Try Penora" : "Try Penora"}
                     <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
                   </Button>
                 </div>
