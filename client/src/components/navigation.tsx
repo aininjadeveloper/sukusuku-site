@@ -24,14 +24,21 @@ export default function Navigation() {
   const logoutMutation = useMutation({
     mutationFn: () => apiRequest("/api/auth/logout", "POST"),
     onSuccess: () => {
+      // Clear all cached data
       queryClient.clear();
-      toast({
-        title: "Logged out",
-        description: "You have been successfully logged out.",
-      });
+      // Clear local storage if any
+      localStorage.clear();
+      // Close dropdown
       setIsUserMenuOpen(false);
+      // Navigate to home and refresh
+      navigate("/");
+      // Force page reload to completely reset state
+      setTimeout(() => {
+        window.location.reload();
+      }, 100);
     },
-    onError: () => {
+    onError: (error) => {
+      console.error("Logout error:", error);
       toast({
         title: "Error",
         description: "Failed to logout. Please try again.",

@@ -86,7 +86,7 @@ export default function PenoraFull() {
           </div>
         </div>
         <iframe
-          src={authToken?.token ? `${PENORA_WRITER_URL}?token=${authToken.token}` : PENORA_WRITER_URL}
+          src={authToken?.token ? `${PENORA_WRITER_URL}?token=${authToken.token}&user_id=${encodeURIComponent(user?.id || '')}&email=${encodeURIComponent(user?.email || '')}&first_name=${encodeURIComponent(user?.firstName || '')}&last_name=${encodeURIComponent(user?.lastName || '')}` : PENORA_WRITER_URL}
           className="w-full h-[calc(100vh-80px)] border-0"
           title="Penora App"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

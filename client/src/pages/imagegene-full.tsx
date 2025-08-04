@@ -86,7 +86,7 @@ export default function ImageGeneFull() {
           </div>
         </div>
         <iframe
-          src={authToken?.token ? `${IMAGEGENE_URL}?token=${authToken.token}` : IMAGEGENE_URL}
+          src={authToken?.token ? `${IMAGEGENE_URL}?token=${authToken.token}&user_id=${encodeURIComponent(user?.id || '')}&email=${encodeURIComponent(user?.email || '')}&first_name=${encodeURIComponent(user?.firstName || '')}&last_name=${encodeURIComponent(user?.lastName || '')}` : IMAGEGENE_URL}
           className="w-full h-[calc(100vh-80px)] border-0"
           title="ImageGene App"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
