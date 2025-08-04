@@ -1,18 +1,19 @@
-# Complete Fix for ImageGene User Authentication
+# URGENT FIX: ImageGene User Authentication
 
-## Problem
-ImageGene is showing default placeholder text "data-component-name" and "user@sukusuku.ai" instead of the actual user details from the main sukusuku.ai website.
+## EXACT PROBLEM TO FIX
+ImageGene shows "data-component-name" and "user@sukusuku.ai" instead of real user data from sukusuku.ai main website.
 
-## Solution
-Replace the user authentication handling in your ImageGene app with the following code:
+## STEP-BY-STEP IMPLEMENTATION
+Copy and paste the following code EXACTLY into your ImageGene app:
 
-## 1. Update your main authentication handler (likely in a component like UserProfile.jsx or App.jsx):
+## STEP 1: Find the file that handles user display (probably App.jsx, UserProfile.jsx, or Header.jsx)
+
+In the file that shows the user dropdown menu, REPLACE ALL existing user handling code with this:
 
 ```javascript
-// Add this at the top of your component file
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 
-// JWT token decoder function
+// PASTE THIS COMPLETE FUNCTION AT THE TOP OF YOUR COMPONENT FILE
 function decodeJWT(token) {
   try {
     const base64Url = token.split('.')[1];
@@ -22,61 +23,61 @@ function decodeJWT(token) {
     }).join(''));
     return JSON.parse(jsonPayload);
   } catch (error) {
-    console.error('Error decoding JWT:', error);
+    console.error('JWT decode error:', error);
     return null;
   }
 }
 
-// Add this to your main component (App.jsx or similar)
-const [userInfo, setUserInfo] = useState({
+// PASTE THIS INSIDE YOUR MAIN COMPONENT FUNCTION (replace existing user state)
+const [user, setUser] = useState({
   email: 'user@sukusuku.ai',
   firstName: 'User',
   lastName: '',
-  penoraCredits: 0,
   imagegeneCredits: 50,
   profileImageUrl: null
 });
 
+// PASTE THIS useEffect HOOK (replace any existing auth logic)
 useEffect(() => {
-  // Check URL parameters first
+  console.log('ImageGene: Checking for authentication token...');
+  
+  // Get token from URL
   const urlParams = new URLSearchParams(window.location.search);
   const token = urlParams.get('token');
   
   if (token) {
-    // Decode JWT token from sukusuku.ai
+    console.log('ImageGene: Token found in URL:', token.substring(0, 50) + '...');
+    
+    // Decode the JWT token
     const decoded = decodeJWT(token);
-    if (decoded) {
-      setUserInfo({
-        email: decoded.email || 'user@sukusuku.ai',
+    console.log('ImageGene: Decoded token data:', decoded);
+    
+    if (decoded && decoded.email) {
+      const newUserData = {
+        email: decoded.email,
         firstName: decoded.firstName || 'User',
         lastName: decoded.lastName || '',
-        penoraCredits: decoded.penoraCredits || 100,
         imagegeneCredits: decoded.imagegeneCredits || 50,
         profileImageUrl: decoded.profileImageUrl || null
-      });
+      };
       
-      // Store token for future use
-      sessionStorage.setItem('sukusuku_auth_token', token);
-      sessionStorage.setItem('sukusuku_user_data', JSON.stringify(decoded));
+      console.log('ImageGene: Setting user data:', newUserData);
+      setUser(newUserData);
+      
+      // Store in sessionStorage
+      sessionStorage.setItem('imagegene_user_data', JSON.stringify(newUserData));
+      sessionStorage.setItem('imagegene_auth_token', token);
     }
   } else {
-    // Check sessionStorage for existing data
-    const storedToken = sessionStorage.getItem('sukusuku_auth_token');
-    const storedUserData = sessionStorage.getItem('sukusuku_user_data');
-    
-    if (storedToken && storedUserData) {
+    // Check sessionStorage
+    const storedUserData = sessionStorage.getItem('imagegene_user_data');
+    if (storedUserData) {
       try {
         const userData = JSON.parse(storedUserData);
-        setUserInfo({
-          email: userData.email || 'user@sukusuku.ai',
-          firstName: userData.firstName || 'User',
-          lastName: userData.lastName || '',
-          penoraCredits: userData.penoraCredits || 100,
-          imagegeneCredits: userData.imagegeneCredits || 50,
-          profileImageUrl: userData.profileImageUrl || null
-        });
+        console.log('ImageGene: Loaded from storage:', userData);
+        setUser(userData);
       } catch (error) {
-        console.error('Error parsing stored user data:', error);
+        console.error('ImageGene: Storage parse error:', error);
       }
     }
   }
