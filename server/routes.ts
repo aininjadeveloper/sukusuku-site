@@ -293,6 +293,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Credit sync endpoint for external apps like Penora
+  app.post("/api/credits/sync", enhancedAuth, async (req: any, res) => {
+    try {
+      let user = req.user;
+      let userId = user.id;
+      
+      // Get user ID based on auth method
+      if (req.user.authUser) {
+        userId = req.user.authUser.id;
+        user = req.user.authUser;
+      } else if (req.user.claims?.sub) {
+        userId = req.user.claims.sub;
+        user = await storage.getUser(userId);
+      }
+      
+      if (!user || !userId) {
+        return res.status(401).json({ message: "User not found" });
+      }
+
+      const { penoraCreditsUsed, imagegeneCreditsUsed, timestamp } = req.body;
+      
+      // Calculate new credit amounts
+      let newPenoraCredits = user.penoraCredits || 100;
+      let newImagegeneCredits = user.imagegeneCredits || 50;
+      
+      if (penoraCreditsUsed) {
+        newPenoraCredits = Math.max(0, newPenoraCredits - penoraCreditsUsed);
+      }
+      
+      if (imagegeneCreditsUsed) {
+        newImagegeneCredits = Math.max(0, newImagegeneCredits - imagegeneCreditsUsed);
+      }
+      
+      // Update credits in database
+      const updatedUser = await storage.updateUserCredits(userId, newPenoraCredits, newImagegeneCredits);
+      
+      console.log(`Credits synced for user ${userId}: Penora ${newPenoraCredits}, ImageGene ${newImagegeneCredits}`);
+      
+      res.json({
+        success: true,
+        penoraCredits: newPenoraCredits,
+        imagegeneCredits: newImagegeneCredits,
+        timestamp: timestamp || Date.now()
+      });
+    } catch (error) {
+      console.error("Error syncing credits:", error);
+      res.status(500).json({ message: "Failed to sync credits" });
+    }
+  });
+
 
 
   const httpServer = createServer(app);
