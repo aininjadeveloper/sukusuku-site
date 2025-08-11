@@ -26,6 +26,9 @@ Preferred communication style: Simple, everyday language.
 - **Features Update**: Updated features section to highlight ImageGene availability
 - **Hostinger Builds**: Created cache-busted builds for deployment with ImageGene functionality
 - **Penora URL Update**: Updated Penora integration to use new domain https://penora-writer-developeraim.replit.app
+- **SSO Implementation**: Implemented seamless Single Sign-On for Penora using JWT tokens with 20-minute expiry
+- **Navigation Enhancement**: Updated all Penora links to use SSO endpoint `/penora_link` for authenticated users
+- **Security Enhancement**: Added JWT-based authentication with proper audience and issuer validation
 
 ## System Architecture
 
@@ -61,6 +64,9 @@ Preferred communication style: Simple, everyday language.
 - **Database Storage**: User data stored in PostgreSQL with upsert operations and credit management
 - **Protected Routes**: Authentication middleware for API endpoint protection
 - **Frontend Integration**: React hooks for authentication state management with user avatars and account menus
+- **SSO Integration**: JWT-based Single Sign-On with `/penora_link` endpoint for seamless Penora access
+- **Token Management**: Short-lived JWT tokens (20 minutes) with proper security claims and validation
+- **Cross-App Authentication**: Secure token-based communication between sukusuku.ai and external AI tools
 
 ### External Dependencies
 - **Database Provider**: Neon Database (serverless PostgreSQL)

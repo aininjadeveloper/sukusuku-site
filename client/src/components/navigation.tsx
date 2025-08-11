@@ -203,8 +203,7 @@ export default function Navigation() {
                     <div className="absolute top-full right-0 mt-2 w-48 bg-suku-surface border border-suku-border rounded-lg shadow-lg overflow-hidden z-50">
                       <button
                         onClick={() => {
-                          navigate("/penora");
-                          setIsDropdownOpen(false);
+                          window.location.href = "/penora_link";
                         }}
                         className="block w-full text-left px-4 py-3 text-white hover:bg-suku-red hover:text-white transition-colors duration-200 font-medium"
                       >
@@ -347,7 +346,11 @@ export default function Navigation() {
               <div className="mt-4 space-y-2">
                 <Button 
                   onClick={() => {
-                    navigate("/penora");
+                    if (user) {
+                      window.location.href = "/penora_link";
+                    } else {
+                      navigate("/login");
+                    }
                     setIsMenuOpen(false);
                   }}
                   className="w-full bg-suku-red hover:bg-suku-red-hover text-white px-6 py-3 rounded-lg font-medium transition-all duration-200"

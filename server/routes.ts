@@ -8,6 +8,7 @@ import { ZodError } from "zod";
 import { setupGoogleAuth } from "./googleAuth";
 import session from "express-session";
 import passport from "passport";
+import jwt from "jsonwebtoken";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Session middleware for Google Auth
@@ -340,6 +341,89 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error syncing credits:", error);
       res.status(500).json({ message: "Failed to sync credits" });
+    }
+  });
+
+  // SSO link for Penora - seamless login
+  app.get("/penora_link", enhancedAuth, async (req: any, res) => {
+    try {
+      let user = req.user;
+      let userId = user.id;
+      
+      // Get user data based on auth method
+      if (req.user.authUser) {
+        userId = req.user.authUser.id;
+        user = req.user.authUser;
+      } else if (req.user.claims?.sub) {
+        userId = req.user.claims.sub;
+        user = await storage.getUser(userId);
+      }
+      
+      if (!user || !userId) {
+        return res.status(401).json({ message: "User not found" });
+      }
+
+      // Generate short-lived JWT for SSO
+      const now = Math.floor(Date.now() / 1000);
+      const ssoToken = jwt.sign({
+        sub: userId,
+        email: user.email,
+        name: `${user.firstName || ''} ${user.lastName || ''}`.trim(),
+        picture: user.profileImageUrl,
+        iss: "sukusuku.ai",
+        aud: "penora",
+        iat: now,
+        exp: now + (20 * 60) // 20 minutes
+      }, process.env.JWT_SECRET_KEY!);
+
+      // Redirect to Penora with SSO token
+      const penoraUrl = process.env.PENORA_URL;
+      const redirectUrl = `${penoraUrl}/sso?token=${ssoToken}`;
+      
+      console.log(`SSO redirect for user ${userId} to Penora`);
+      res.redirect(redirectUrl);
+    } catch (error) {
+      console.error("Error generating Penora SSO link:", error);
+      res.status(500).json({ message: "Failed to generate SSO link" });
+    }
+  });
+
+  // Optional: Refresh token endpoint for long-running Penora sessions
+  app.get("/penora_token", enhancedAuth, async (req: any, res) => {
+    try {
+      let user = req.user;
+      let userId = user.id;
+      
+      // Get user data based on auth method
+      if (req.user.authUser) {
+        userId = req.user.authUser.id;
+        user = req.user.authUser;
+      } else if (req.user.claims?.sub) {
+        userId = req.user.claims.sub;
+        user = await storage.getUser(userId);
+      }
+      
+      if (!user || !userId) {
+        return res.status(401).json({ message: "User not found" });
+      }
+
+      // Generate fresh short-lived JWT
+      const now = Math.floor(Date.now() / 1000);
+      const refreshToken = jwt.sign({
+        sub: userId,
+        email: user.email,
+        name: `${user.firstName || ''} ${user.lastName || ''}`.trim(),
+        picture: user.profileImageUrl,
+        iss: "sukusuku.ai",
+        aud: "penora",
+        iat: now,
+        exp: now + (20 * 60) // 20 minutes
+      }, process.env.JWT_SECRET_KEY!);
+
+      res.json({ token: refreshToken });
+    } catch (error) {
+      console.error("Error generating fresh Penora token:", error);
+      res.status(500).json({ message: "Failed to generate fresh token" });
     }
   });
 
