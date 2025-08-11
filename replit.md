@@ -29,6 +29,7 @@ Preferred communication style: Simple, everyday language.
 - **SSO Implementation**: Implemented seamless Single Sign-On for Penora using JWT tokens with 20-minute expiry
 - **Navigation Enhancement**: Updated all Penora links to use SSO endpoint `/penora_link` for authenticated users
 - **Security Enhancement**: Added JWT-based authentication with proper audience and issuer validation
+- **Workspace Isolation Issue**: Identified critical workspace isolation problem in Penora requiring user-specific storage implementation
 
 ## System Architecture
 
