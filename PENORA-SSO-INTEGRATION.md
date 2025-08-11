@@ -46,11 +46,20 @@ Successfully implemented seamless SSO (Single Sign-On) integration between sukus
 3. **Issuer validation** confirms tokens from sukusuku.ai
 4. **User verification** before token generation
 
+### UPDATED: SSO URL Format
+
+**Correct Penora URL**: `https://e1e07499-d292-4451-b55b-9647412a4052-00-3cl7v3i6gfvjy.spock.replit.dev`
+
+**SSO Redirect Format**: 
+```
+https://e1e07499-d292-4451-b55b-9647412a4052-00-3cl7v3i6gfvjy.spock.replit.dev/?jwt_token=JWT_TOKEN&user_id=USER_ID&email=USER_EMAIL&first_name=FIRST_NAME&last_name=LAST_NAME
+```
+
 ### Required Penora App Updates:
 
-The Penora app needs to implement an `/sso` route that:
+The Penora app needs to handle query parameters on the root route `/` that:
 
-1. **Receives JWT token** from URL parameter `?token=...`
+1. **Receives JWT token** from URL parameter `?jwt_token=...`
 2. **Validates JWT** using same JWT_SECRET_KEY
 3. **Verifies claims**: 
    - `iss` should be "sukusuku.ai"
@@ -67,9 +76,9 @@ The Penora app needs to implement an `/sso` route that:
 ### Example Penora SSO Implementation:
 
 ```javascript
-// Penora /sso route
-app.get('/sso', (req, res) => {
-  const token = req.query.token;
+// Penora root route with SSO handling
+app.get('/', (req, res) => {
+  const token = req.query.jwt_token;
   
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);

@@ -376,11 +376,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         exp: now + (20 * 60) // 20 minutes
       }, process.env.JWT_SECRET_KEY!);
 
-      // Redirect to Penora with SSO token
-      const penoraUrl = process.env.PENORA_URL;
-      const redirectUrl = `${penoraUrl}/sso?token=${ssoToken}`;
+      // Redirect to Penora with correct URL format and parameters
+      const penoraUrl = "https://e1e07499-d292-4451-b55b-9647412a4052-00-3cl7v3i6gfvjy.spock.replit.dev";
+      const redirectUrl = `${penoraUrl}/?jwt_token=${ssoToken}&user_id=${userId}&email=${encodeURIComponent(user.email || '')}&first_name=${encodeURIComponent(user.firstName || '')}&last_name=${encodeURIComponent(user.lastName || '')}`;
       
-      console.log(`SSO redirect for user ${userId} to Penora`);
+      console.log(`SSO redirect for user ${userId} to Penora: ${redirectUrl}`);
       res.redirect(redirectUrl);
     } catch (error) {
       console.error("Error generating Penora SSO link:", error);
