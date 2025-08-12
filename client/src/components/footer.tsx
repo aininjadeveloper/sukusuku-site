@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { Globe, FileText, Settings, Mail, Heart, Shield, CreditCard, Cookie, HelpCircle } from "lucide-react";
+import { SiInstagram, SiYoutube } from "react-icons/si";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -161,11 +162,46 @@ export default function Footer() {
         {/* Brand Section */}
         <div className="border-t border-gray-700 pt-12 mb-12">
           <div className="text-center">
-            <h3 className="text-3xl font-bold text-white mb-4">sukusuku<span className="text-suku-red">.ai</span></h3>
+            <h3 className="text-3xl font-bold text-white mb-4">SukuSuku<span className="text-suku-red">.ai</span></h3>
             <p className="text-xl text-suku-red font-medium mb-4">From Script to Screen. With AI.</p>
-            <p className="text-gray-300 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
               Empowering creators worldwide to transform imagination into reality through the power of artificial intelligence.
             </p>
+            
+            {/* Social Media Links */}
+            <div className="flex justify-center items-center space-x-8">
+              <a
+                href="https://www.instagram.com/sukusukuai/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-center w-14 h-14 bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500 rounded-2xl hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-2xl hover:shadow-pink-500/25"
+                data-testid="link-instagram"
+                aria-label="Follow us on Instagram"
+              >
+                <SiInstagram className="w-7 h-7 text-white group-hover:scale-110 transition-transform duration-200" />
+              </a>
+              <a
+                href="https://www.youtube.com/@sukusukuai"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-center w-14 h-14 bg-gradient-to-br from-red-600 to-red-700 rounded-2xl hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-2xl hover:shadow-red-500/25"
+                data-testid="link-youtube"
+                aria-label="Subscribe to our YouTube channel"
+              >
+                <SiYoutube className="w-7 h-7 text-white group-hover:scale-110 transition-transform duration-200" />
+              </a>
+            </div>
+            
+            <div className="mt-6 space-y-2">
+              <p className="text-gray-400 text-sm">
+                Follow us for the latest updates and creative inspiration
+              </p>
+              <div className="flex justify-center space-x-4 text-xs text-gray-500">
+                <span>@sukusukuai</span>
+                <span>•</span>
+                <span>Join our creative community</span>
+              </div>
+            </div>
           </div>
         </div>
 

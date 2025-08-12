@@ -38,10 +38,10 @@ export default function About() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-            About <span className="text-suku-red">sukusuku.ai</span>
+            About <span className="text-suku-red">SukuSuku.ai</span>
           </h2>
           <p className="text-lg text-suku-text-secondary max-w-3xl mx-auto leading-relaxed">
-            Born from the vision of AI Masters World in Bengaluru, sukusuku.ai is revolutionizing the creative industry 
+            Born from the vision of AI Masters World in Bengaluru, SukuSuku.ai is revolutionizing the creative industry 
             by making professional content creation accessible to everyone through the power of artificial intelligence.
           </p>
         </div>
