@@ -124,12 +124,32 @@ export default function Contact() {
                     </div>
                     <div>
                       <div className="font-semibold text-white mb-1">Email Us</div>
-                      <a
-                        href="mailto:hello@sukusuku.ai"
-                        className="text-suku-red hover:text-red-700 transition-colors duration-200 font-medium"
-                      >
-                        hello@sukusuku.ai
-                      </a>
+                      <div className="space-y-2">
+                        <a
+                          href="https://mail.google.com/mail/?view=cm&to=hello@sukusuku.ai&su=Inquiry%20about%20SukuSuku.ai&body=Hello%20SukuSuku.ai%20team,%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20your%20AI%20creative%20platform.%0D%0A%0D%0APlease%20feel%20free%20to%20contact%20me.%0D%0A%0D%0AThank%20you!"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-suku-red hover:text-red-700 transition-colors duration-200 font-medium block"
+                        >
+                          hello@sukusuku.ai
+                        </a>
+                        <div className="flex space-x-2">
+                          <a
+                            href="https://mail.google.com/mail/?view=cm&to=hello@sukusuku.ai&su=Inquiry%20about%20SukuSuku.ai&body=Hello%20SukuSuku.ai%20team,%0D%0A%0D%0AI%20would%20like%20to%20know%20more%20about%20your%20AI%20creative%20platform.%0D%0A%0D%0APlease%20feel%20free%20to%20contact%20me.%0D%0A%0D%0AThank%20you!"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-3 py-1 bg-suku-red/20 hover:bg-suku-red/30 text-suku-red text-xs rounded-lg transition-all duration-200 border border-suku-red/30"
+                          >
+                            Open Gmail
+                          </a>
+                          <a
+                            href="mailto:hello@sukusuku.ai?subject=Inquiry about SukuSuku.ai&body=Hello SukuSuku.ai team,%0D%0A%0D%0AI would like to know more about your AI creative platform.%0D%0A%0D%0APlease feel free to contact me.%0D%0A%0D%0AThank you!"
+                            className="px-3 py-1 bg-gray-600/20 hover:bg-gray-600/30 text-gray-300 text-xs rounded-lg transition-all duration-200 border border-gray-500/30"
+                          >
+                            Default Mail
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </CardContent>
