@@ -30,6 +30,7 @@ Preferred communication style: Simple, everyday language.
 - **Navigation Enhancement**: Updated all Penora links to use SSO endpoint `/penora_link` for authenticated users
 - **Security Enhancement**: Added JWT-based authentication with proper audience and issuer validation
 - **Workspace Isolation Issue**: Identified critical workspace isolation problem in Penora requiring user-specific storage implementation
+- **Google OAuth Branding Issue**: Identified that OAuth consent screen shows random domain string instead of "SukuSuku.ai" - requires Google Cloud Console verification process
 
 ## System Architecture
 
