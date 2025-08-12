@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { LogoIcon } from "@/components/logo";
 
 export default function Hero() {
   const scrollToSection = (sectionId: string) => {
@@ -11,13 +10,8 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative pt-28 pb-32 px-4 sm:px-6 lg:px-8 bg-suku-black overflow-hidden">
+    <section id="home" className="relative pt-24 pb-32 px-4 sm:px-6 lg:px-8 bg-suku-black overflow-hidden">
       <div className="relative max-w-5xl mx-auto text-center">
-        {/* Hero Logo */}
-        <div className="flex justify-center mb-8">
-          <LogoIcon size="lg" className="animate-pulse" />
-        </div>
-        
         {/* Apple-style Badge */}
         <div className="inline-flex items-center px-4 py-2 bg-suku-surface-light/50 border border-suku-border rounded-full mb-8">
           <Sparkles className="w-4 h-4 text-suku-red mr-2" />
