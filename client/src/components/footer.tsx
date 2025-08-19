@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { Globe, FileText, Settings, Mail, Heart, Shield, CreditCard, Cookie, HelpCircle } from "lucide-react";
-import { SiInstagram, SiYoutube } from "react-icons/si";
+import { SiInstagram, SiYoutube, SiX } from "react-icons/si";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -169,7 +169,25 @@ export default function Footer() {
             </p>
             
             {/* Social Media Links */}
-            <div className="flex justify-center items-center space-x-8">
+            <div className="flex justify-center items-center space-x-6">
+              <a
+                href="mailto:hello@sukusuku.ai?subject=Inquiry about SukuSuku.ai&body=Hello SukuSuku.ai team,%0D%0A%0D%0AI would like to know more about your AI creative platform.%0D%0A%0D%0APlease feel free to contact me.%0D%0A%0D%0AThank you!"
+                className="group flex items-center justify-center w-14 h-14 bg-gradient-to-br from-suku-red to-red-700 rounded-2xl hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-2xl hover:shadow-red-500/25"
+                data-testid="link-email"
+                aria-label="Send us an email"
+              >
+                <Mail className="w-7 h-7 text-white group-hover:scale-110 transition-transform duration-200" />
+              </a>
+              <a
+                href="https://x.com/sukusukuai"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-center w-14 h-14 bg-gradient-to-br from-gray-800 to-black rounded-2xl hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-2xl hover:shadow-gray-500/25"
+                data-testid="link-twitter"
+                aria-label="Follow us on X (Twitter)"
+              >
+                <SiX className="w-7 h-7 text-white group-hover:scale-110 transition-transform duration-200" />
+              </a>
               <a
                 href="https://www.instagram.com/sukusukuai/"
                 target="_blank"
@@ -194,9 +212,11 @@ export default function Footer() {
             
             <div className="mt-6 space-y-2">
               <p className="text-gray-400 text-sm">
-                Follow us for the latest updates and creative inspiration
+                Connect with us across all platforms
               </p>
               <div className="flex justify-center space-x-4 text-xs text-gray-500">
+                <span>hello@sukusuku.ai</span>
+                <span>•</span>
                 <span>@sukusukuai</span>
                 <span>•</span>
                 <span>Join our creative community</span>

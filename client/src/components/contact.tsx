@@ -6,6 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Mail, Zap, Globe, MapPin } from "lucide-react";
+import { SiX } from "react-icons/si";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -156,6 +157,37 @@ export default function Contact() {
               </Card>
 
 
+
+              <Card className="bg-suku-surface-light rounded-2xl border border-suku-border shadow-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-12 h-12 bg-blue-900/20 border border-blue-500/30 rounded-xl flex items-center justify-center">
+                      <SiX className="w-6 h-6 text-blue-400" />
+                    </div>
+                    <div>
+                      <div className="font-semibold text-white mb-1">Follow Us</div>
+                      <div className="space-y-2">
+                        <a
+                          href="https://x.com/sukusukuai"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-400 hover:text-blue-300 transition-colors duration-200 font-medium block"
+                        >
+                          @sukusukuai
+                        </a>
+                        <a
+                          href="https://x.com/sukusukuai"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3 py-1 bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 text-xs rounded-lg transition-all duration-200 border border-blue-500/30 inline-block"
+                        >
+                          Follow on X
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
 
               <Card className="bg-suku-surface-light rounded-2xl border border-suku-border shadow-sm">
                 <CardContent className="p-6">
