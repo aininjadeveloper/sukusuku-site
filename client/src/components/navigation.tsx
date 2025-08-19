@@ -129,6 +129,12 @@ export default function Navigation() {
                 Use Cases
               </button>
               <button 
+                onClick={() => scrollToSection("models")}
+                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
+              >
+                AI Models
+              </button>
+              <button 
                 onClick={() => scrollToSection("contact")}
                 className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
@@ -307,6 +313,12 @@ export default function Navigation() {
                 className="block w-full text-left px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium"
               >
                 Use Cases
+              </button>
+              <button 
+                onClick={() => scrollToSection("models")}
+                className="block w-full text-left px-3 py-3 text-white hover:text-suku-red transition-colors duration-200 font-medium"
+              >
+                AI Models
               </button>
               <button 
                 onClick={() => scrollToSection("contact")}

@@ -4,6 +4,7 @@ import About from "@/components/about";
 import Features from "@/components/features";
 import UseCases from "@/components/use-cases";
 import OurCreation from "@/components/our-creation";
+import ModelsCredits from "@/components/models-credits";
 import Contact from "@/components/contact";
 import Footer from "@/components/footer";
 
@@ -17,6 +18,7 @@ export default function Home() {
         <Features />
         <UseCases />
         <OurCreation />
+        <ModelsCredits />
         <Contact />
       </main>
       <Footer />
