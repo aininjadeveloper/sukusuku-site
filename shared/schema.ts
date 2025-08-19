@@ -33,6 +33,7 @@ export const users = pgTable("users", {
   passwordHash: varchar("password_hash"), // For custom email/password auth
   authProvider: varchar("auth_provider").default("google"), // 'google' or 'email'
   isEmailVerified: boolean("is_email_verified").default(false),
+  welcomeEmailSent: boolean("welcome_email_sent").default(false),
   penoraCredits: integer("penora_credits").default(100),
   imagegeneCredits: integer("imagegene_credits").default(50),
   totalCreditsUsed: integer("total_credits_used").default(0),

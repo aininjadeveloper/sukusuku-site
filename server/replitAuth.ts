@@ -7,6 +7,7 @@ import type { Express, RequestHandler } from "express";
 import memoize from "memoizee";
 import connectPg from "connect-pg-simple";
 import { storage } from "./storage";
+import { sendWelcomeEmail } from "./emailService";
 
 if (!process.env.REPLIT_DOMAINS) {
   throw new Error("Environment variable REPLIT_DOMAINS not provided");
@@ -57,13 +58,37 @@ function updateUserSession(
 async function upsertUser(
   claims: any,
 ) {
-  await storage.upsertUser({
+  // Check if user already exists
+  const existingUser = await storage.getUser(claims["sub"]);
+  const isNewUser = !existingUser;
+  
+  const userData = {
     id: claims["sub"],
     email: claims["email"],
     firstName: claims["first_name"],
     lastName: claims["last_name"],
     profileImageUrl: claims["profile_image_url"],
-  });
+  };
+  
+  const user = await storage.upsertUser(userData);
+  
+  // Send welcome email for new users who haven't received it yet
+  if (isNewUser && user.email && user.firstName && !user.welcomeEmailSent) {
+    try {
+      const emailSent = await sendWelcomeEmail({
+        to: user.email,
+        firstName: user.firstName,
+      });
+      
+      if (emailSent) {
+        // Update user to mark welcome email as sent
+        await storage.updateUser(user.id, { welcomeEmailSent: true });
+        console.log(`Welcome email sent to new user: ${user.email}`);
+      }
+    } catch (error) {
+      console.error(`Failed to send welcome email to ${user.email}:`, error);
+    }
+  }
 }
 
 export async function setupAuth(app: Express) {

@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken';
 import { db } from './db';
 import { users, authTokens, type User, type LoginInput, type RegisterInput } from '@shared/schema';
 import { eq, and, sql } from 'drizzle-orm';
+import { sendWelcomeEmail } from './emailService';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'sukusuku-ai-secret-key-2025';
 const JWT_EXPIRES_IN = '7d';
@@ -70,6 +71,26 @@ export class AuthService {
       type: 'jwt',
       expiresAt,
     });
+
+    // Send welcome email for new user registration
+    if (user.email && user.firstName) {
+      try {
+        const emailSent = await sendWelcomeEmail({
+          to: user.email,
+          firstName: user.firstName,
+        });
+        
+        if (emailSent) {
+          // Update user to mark welcome email as sent
+          await db.update(users)
+            .set({ welcomeEmailSent: true, updatedAt: new Date() })
+            .where(eq(users.id, user.id));
+          console.log(`Welcome email sent to new user: ${user.email}`);
+        }
+      } catch (error) {
+        console.error(`Failed to send welcome email to ${user.email}:`, error);
+      }
+    }
 
     return { user, token };
   }
