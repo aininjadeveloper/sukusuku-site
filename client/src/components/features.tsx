@@ -11,7 +11,7 @@ export default function Features() {
     if (isAuthenticated) {
       window.open("/penora_link", "_blank");
     } else {
-      window.location.href = "/api/login";
+      navigate("/login");
     }
   };
 
@@ -19,7 +19,7 @@ export default function Features() {
     if (isAuthenticated) {
       navigate("/imagegene");
     } else {
-      window.location.href = "/api/login";
+      navigate("/login");
     }
   };
 
