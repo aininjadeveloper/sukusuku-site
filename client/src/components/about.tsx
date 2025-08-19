@@ -38,10 +38,10 @@ export default function About() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
-            About <span className="text-suku-red">SukuSuku.ai</span>
+            About <span className="text-suku-red">SukuSuku<sup className="text-xs text-gray-400 ml-0.5">™</sup>.ai</span>
           </h2>
           <p className="text-lg text-suku-text-secondary max-w-4xl mx-auto leading-relaxed">
-            Founded by <span className="text-white font-medium">AI Masters World</span> in Bengaluru, India, SukuSuku.ai is a pioneering technology company revolutionizing the creative industry through artificial intelligence. We develop enterprise-grade AI solutions that empower content creators, filmmakers, and digital studios to transform ideas into professional productions with unprecedented speed and quality.
+            Founded by <span className="text-white font-medium">AI Masters World</span> in Bengaluru, India, SukuSuku<sup className="text-xs text-gray-400 ml-0.5">™</sup>.ai is a pioneering technology company revolutionizing the creative industry through artificial intelligence. We develop enterprise-grade AI solutions that empower content creators, filmmakers, and digital studios to transform ideas into professional productions with unprecedented speed and quality.
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export default function About() {
 
         {/* Core Values */}
         <div className="mb-20">
-          <h3 className="text-2xl font-bold text-white text-center mb-12">Why Choose SukuSuku.ai</h3>
+          <h3 className="text-2xl font-bold text-white text-center mb-12">Why Choose SukuSuku<sup className="text-xs text-gray-400 ml-0.5">™</sup>.ai</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="w-16 h-16 bg-suku-red/10 border border-suku-red/20 rounded-xl flex items-center justify-center mx-auto mb-4">

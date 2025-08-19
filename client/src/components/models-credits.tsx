@@ -120,7 +120,7 @@ export default function ModelsCredits() {
             Powered by <span className="text-suku-red">Leading AI Models</span>
           </h2>
           <p className="text-lg text-suku-text-secondary max-w-4xl mx-auto leading-relaxed">
-            SukuSuku.ai integrates cutting-edge AI models from top research labs and organizations 
+            SukuSuku<sup className="text-xs text-gray-400 ml-0.5">™</sup>.ai integrates cutting-edge AI models from top research labs and organizations 
             to deliver exceptional creative capabilities across writing, image generation, and content enhancement.
           </p>
         </div>

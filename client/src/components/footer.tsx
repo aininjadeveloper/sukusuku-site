@@ -162,7 +162,7 @@ export default function Footer() {
         {/* Brand Section */}
         <div className="border-t border-gray-700 pt-12 mb-12">
           <div className="text-center">
-            <h3 className="text-3xl font-bold text-white mb-4">SukuSuku<span className="text-suku-red">.ai</span></h3>
+            <h3 className="text-3xl font-bold text-white mb-4">SukuSuku<sup className="text-xs text-gray-400 ml-0.5">™</sup><span className="text-suku-red">.ai</span></h3>
             <p className="text-xl text-suku-red font-medium mb-4">From Script to Screen. With AI.</p>
             <p className="text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
               Empowering creators worldwide to transform imagination into reality through the power of artificial intelligence.
@@ -229,7 +229,7 @@ export default function Footer() {
         <div className="border-t border-gray-700 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <div className="text-gray-300 text-center md:text-left">
-              <p>&copy; 2025 sukusuku.ai. All rights reserved.</p>
+              <p>&copy; 2025 sukusuku™.ai. All rights reserved.</p>
               <p className="text-sm mt-1">Developed by Ai Masters World, Bengaluru, India</p>
             </div>
             <div className="flex items-center space-x-2 text-gray-300">
