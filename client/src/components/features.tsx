@@ -8,18 +8,20 @@ export default function Features() {
   const [, navigate] = useLocation();
 
   const handlePenoraClick = () => {
-    if (isAuthenticated) {
+    console.log("Penora clicked, isAuthenticated:", isAuthenticated, "user:", user);
+    if (isAuthenticated && user) {
       window.open("/penora_link", "_blank");
     } else {
-      navigate("/api/login");
+      window.location.href = "/api/login";
     }
   };
 
   const handleImageGeneClick = () => {
-    if (isAuthenticated) {
+    console.log("ImageGene clicked, isAuthenticated:", isAuthenticated, "user:", user);
+    if (isAuthenticated && user) {
       navigate("/imagegene");
     } else {
-      navigate("/api/login");
+      window.location.href = "/api/login";
     }
   };
 
