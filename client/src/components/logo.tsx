@@ -1,4 +1,4 @@
-import logoImage from "@assets/TM_1755576132238.png";
+import logoImage from "@assets/TM1_1755576464678.png";
 
 interface LogoProps {
   className?: string;
@@ -7,18 +7,18 @@ interface LogoProps {
 
 export default function Logo({ className = "", size = "md" }: LogoProps) {
   const sizes = {
-    sm: "w-16 h-16",
-    md: "w-20 h-20", 
-    lg: "w-24 h-24"
+    sm: "w-14 h-14",
+    md: "w-18 h-18", 
+    lg: "w-22 h-22"
   };
 
   return (
     <div className={`flex items-center ${className} group`}>
-      <div className={`${sizes[size]} mr-4 flex-shrink-0 transition-all duration-300 group-hover:scale-105`}>
+      <div className={`${sizes[size]} mr-3 flex-shrink-0 bg-white/5 backdrop-blur-sm rounded-xl p-1.5 border border-white/10 shadow-lg transition-all duration-300 group-hover:scale-105 group-hover:bg-white/10 group-hover:shadow-xl`}>
         <img 
           src={logoImage}
           alt="SukuSuku.ai - From Script to Screen. With AI"
-          className="w-full h-full object-contain transition-all duration-300 group-hover:brightness-110"
+          className="w-full h-full object-contain filter brightness-105 contrast-110 transition-all duration-300 group-hover:brightness-115"
         />
       </div>
       
@@ -31,17 +31,17 @@ export default function Logo({ className = "", size = "md" }: LogoProps) {
 
 export function LogoIcon({ className = "", size = "md" }: LogoProps) {
   const sizes = {
-    sm: "w-16 h-16",
-    md: "w-20 h-20", 
-    lg: "w-24 h-24"
+    sm: "w-14 h-14",
+    md: "w-18 h-18", 
+    lg: "w-22 h-22"
   };
 
   return (
-    <div className={`${sizes[size]} ${className} flex-shrink-0`}>
+    <div className={`${sizes[size]} ${className} flex-shrink-0 bg-white/5 backdrop-blur-sm rounded-xl p-1.5 border border-white/10 shadow-lg`}>
       <img 
         src={logoImage}
         alt="SukuSuku.ai Logo"
-        className="w-full h-full object-contain"
+        className="w-full h-full object-contain filter brightness-105 contrast-110"
       />
     </div>
   );

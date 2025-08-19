@@ -10,7 +10,7 @@ export default function Hero() {
   };
 
   return (
-    <section id="home" className="relative pt-28 pb-32 px-4 sm:px-6 lg:px-8 bg-suku-black overflow-hidden">
+    <section id="home" className="relative pt-26 pb-32 px-4 sm:px-6 lg:px-8 bg-suku-black overflow-hidden">
       <div className="relative max-w-5xl mx-auto text-center">
         {/* Apple-style Badge */}
         <div className="inline-flex items-center px-4 py-2 bg-suku-surface-light/50 border border-suku-border rounded-full mb-8">
