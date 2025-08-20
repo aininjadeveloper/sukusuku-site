@@ -37,7 +37,7 @@ export default function About() {
     <section id="about" className="py-20 px-4 sm:px-6 lg:px-8 bg-suku-surface">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6 font-sans">
             About <span className="text-suku-red">SukuSuku<sup className="text-xs text-gray-400 ml-0.5">™</sup>.ai</span>
           </h2>
           <p className="text-lg text-suku-text-secondary max-w-4xl mx-auto leading-relaxed">
@@ -70,7 +70,7 @@ export default function About() {
 
         {/* Core Values */}
         <div className="mb-20">
-          <h3 className="text-2xl font-bold text-white text-center mb-12">Why Choose SukuSuku<sup className="text-xs text-gray-400 ml-0.5">™</sup>.ai</h3>
+          <h3 className="text-2xl font-bold text-white text-center mb-12 font-sans">Why Choose SukuSuku<sup className="text-xs text-gray-400 ml-0.5">™</sup>.ai</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="w-16 h-16 bg-suku-red/10 border border-suku-red/20 rounded-xl flex items-center justify-center mx-auto mb-4">

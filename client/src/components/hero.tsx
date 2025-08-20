@@ -18,14 +18,14 @@ export default function Hero() {
           <span className="text-sm font-medium text-suku-text-muted tracking-wide">FROM SCRIPT TO SCREEN. WITH AI.</span>
         </div>
 
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight font-sans">
           Unleash the Future of{" "}
           <span className="text-suku-red">
             Creativity
           </span>
         </h1>
         
-        <p className="text-xl text-suku-text-secondary mb-12 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-lg sm:text-xl text-suku-text-secondary mb-12 max-w-3xl mx-auto leading-relaxed font-sans">
           An AI-powered creative production platform for filmmakers, authors, and storytellers. 
           Transform your imagination into reality — from first idea to final delivery.
         </p>
@@ -33,7 +33,7 @@ export default function Hero() {
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-20">
           <Button 
             onClick={() => scrollToSection("features")}
-            className="bg-suku-red hover:bg-suku-red-hover text-white px-8 py-3 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex items-center group"
+            className="w-full sm:w-auto bg-suku-red hover:bg-suku-red-hover text-white px-8 py-4 rounded-lg font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 flex items-center justify-center group font-sans"
           >
             Explore Features
             <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform duration-200" />
@@ -42,7 +42,7 @@ export default function Hero() {
           <Button 
             onClick={() => scrollToSection("use-cases")}
             variant="outline"
-            className="px-8 py-3 rounded-lg font-medium border border-suku-border text-white hover:bg-white hover:text-suku-black transition-all duration-200"
+            className="w-full sm:w-auto px-8 py-4 rounded-lg font-medium border border-suku-border text-white hover:bg-white hover:text-suku-black transition-all duration-200 font-sans"
           >
             View Use Cases
           </Button>

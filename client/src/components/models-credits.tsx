@@ -116,7 +116,7 @@ export default function ModelsCredits() {
     <section id="models" className="py-24 px-4 sm:px-6 lg:px-8 bg-suku-black">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6">
+          <h2 className="text-4xl sm:text-5xl font-bold text-white mb-6 font-sans">
             Powered by <span className="text-suku-red">Leading AI Models</span>
           </h2>
           <p className="text-lg text-suku-text-secondary max-w-4xl mx-auto leading-relaxed">

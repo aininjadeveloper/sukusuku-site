@@ -7,14 +7,14 @@ interface LogoProps {
 
 export default function Logo({ className = "", size = "md" }: LogoProps) {
   const sizes = {
-    sm: "w-14 h-14",
-    md: "w-18 h-18", 
-    lg: "w-22 h-22"
+    sm: "w-12 h-12",
+    md: "w-16 h-16", 
+    lg: "w-20 h-20"
   };
 
   return (
     <div className={`flex items-center ${className} group`}>
-      <div className={`${sizes[size]} mr-3 flex-shrink-0 transition-all duration-300 group-hover:scale-105`}>
+      <div className={`${sizes[size]} mr-4 flex-shrink-0 transition-all duration-300 group-hover:scale-105`}>
         <img 
           src={logoImage}
           alt="SukuSuku™.ai - From Script to Screen. With AI"
@@ -31,9 +31,9 @@ export default function Logo({ className = "", size = "md" }: LogoProps) {
 
 export function LogoIcon({ className = "", size = "md" }: LogoProps) {
   const sizes = {
-    sm: "w-14 h-14",
-    md: "w-18 h-18", 
-    lg: "w-22 h-22"
+    sm: "w-12 h-12",
+    md: "w-16 h-16", 
+    lg: "w-20 h-20"
   };
 
   return (

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Menu, X, ChevronDown, User as UserIcon, LogOut } from "lucide-react";
+import { Menu, X, ChevronDown, User as UserIcon, LogOut, Globe, Sparkles, Brain, Image } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Logo from "@/components/logo";
@@ -57,6 +57,14 @@ export default function Navigation() {
   }, []);
 
   useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
         setIsDropdownOpen(false);
@@ -92,7 +100,7 @@ export default function Navigation() {
       }}
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-18">
+        <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <button 
             onClick={() => scrollToSection("home")}
@@ -118,19 +126,19 @@ export default function Navigation() {
               </button>
               <button 
                 onClick={() => scrollToSection("features")}
-                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
+                className="text-white hover:text-suku-red transition-colors duration-200 font-medium font-sans"
               >
                 Features
               </button>
               <button 
                 onClick={() => scrollToSection("use-cases")}
-                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
+                className="text-white hover:text-suku-red transition-colors duration-200 font-medium font-sans"
               >
                 Use Cases
               </button>
               <button 
                 onClick={() => scrollToSection("models")}
-                className="text-white hover:text-suku-red transition-colors duration-200 font-medium"
+                className="text-white hover:text-suku-red transition-colors duration-200 font-medium font-sans"
               >
                 AI Models
               </button>
