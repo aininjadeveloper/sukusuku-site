@@ -636,19 +636,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: 'Invalid email address' });
       }
 
-      // Import MailerSend for email sending
-      const { MailerSend, EmailParams, Sender, Recipient } = await import('mailersend');
+      // Import nodemailer for Gmail SMTP
+      const nodemailer = await import('nodemailer');
       
-      if (!process.env.MAILERSEND_API_TOKEN) {
-        console.error('MAILERSEND_API_TOKEN not configured');
+      if (!process.env.GMAIL_USERNAME || !process.env.GMAIL_APP_PASSWORD) {
+        console.error('Gmail credentials not configured');
         return res.status(500).json({ message: 'Email service not configured' });
       }
 
-      const mailerSend = new MailerSend({
-        apiKey: process.env.MAILERSEND_API_TOKEN,
+      // Create Gmail transporter
+      const transporter = nodemailer.createTransporter({
+        service: 'gmail',
+        auth: {
+          user: process.env.GMAIL_USERNAME,
+          pass: process.env.GMAIL_APP_PASSWORD
+        }
       });
 
-      // Store the contact form submission in console log for now (due to MailerSend trial limitations)
+      // Log the submission for admin tracking
       console.log(`
         ==========================================
         NEW CONTACT FORM SUBMISSION
@@ -660,11 +665,227 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ==========================================
       `);
 
-      // For production, we'll implement proper email functionality
-      // Currently using console logging due to MailerSend trial account restrictions
-      
-      // Simulate successful email sending for user experience
-      console.log(`Contact form submission logged: ${name} (${email}) - Administrators will be notified`);
+      // Send email to hello@sukusuku.ai with contact form details
+      const adminMailOptions = {
+        from: process.env.GMAIL_USERNAME,
+        to: 'hello@sukusuku.ai',
+        subject: `New Contact Form Submission from ${name}`,
+        html: `
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <style>
+              body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 20px; background: #f5f5f5; }
+              .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+              .header { background: linear-gradient(135deg, #000 0%, #333 100%); color: white; padding: 30px; text-align: center; }
+              .logo { color: #F40009; font-size: 28px; font-weight: bold; margin-bottom: 8px; }
+              .tagline { color: #F40009; font-size: 14px; opacity: 0.9; }
+              .content { padding: 40px; }
+              .title { font-size: 22px; color: #000; margin-bottom: 20px; font-weight: bold; }
+              .field { margin: 20px 0; padding: 15px; background: #f8f9fa; border-left: 4px solid #F40009; border-radius: 6px; }
+              .field-label { font-weight: bold; color: #F40009; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+              .field-value { color: #333; font-size: 16px; line-height: 1.5; }
+              .message-field { background: white; border: 2px solid #f0f0f0; padding: 20px; border-radius: 8px; margin-top: 10px; }
+              .footer { background: #f8f9fa; padding: 20px; text-align: center; color: #666; font-size: 12px; border-top: 1px solid #eee; }
+              .timestamp { color: #888; font-size: 14px; margin-top: 15px; }
+              .reply-button { background: #F40009; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block; margin-top: 20px; font-weight: bold; }
+            </style>
+          </head>
+          <body>
+            <div class="container">
+              <div class="header">
+                <div class="logo">SukuSuku™.ai</div>
+                <div class="tagline">From Script to Screen. With AI.</div>
+              </div>
+              <div class="content">
+                <div class="title">📧 New Contact Form Submission</div>
+                
+                <div class="field">
+                  <div class="field-label">👤 Name</div>
+                  <div class="field-value">${name}</div>
+                </div>
+                
+                <div class="field">
+                  <div class="field-label">📧 Email Address</div>
+                  <div class="field-value">
+                    <a href="mailto:${email}" style="color: #F40009; text-decoration: none;">${email}</a>
+                  </div>
+                </div>
+                
+                <div class="field">
+                  <div class="field-label">💬 Message</div>
+                  <div class="message-field">${message.replace(/\n/g, '<br>')}</div>
+                </div>
+                
+                <div class="timestamp">
+                  <strong>⏰ Submitted:</strong> ${new Date().toLocaleString('en-US', { 
+                    weekday: 'long', 
+                    year: 'numeric', 
+                    month: 'long', 
+                    day: 'numeric', 
+                    hour: '2-digit', 
+                    minute: '2-digit',
+                    timeZone: 'Asia/Kolkata'
+                  })} IST
+                </div>
+                
+                <div style="margin-top: 30px;">
+                  <a href="mailto:${email}?subject=Re: Your inquiry to SukuSuku.ai" class="reply-button">
+                    Reply to ${name}
+                  </a>
+                </div>
+              </div>
+              <div class="footer">
+                <p><strong>SukuSuku™.ai Contact Form</strong> | Automated Notification</p>
+                <p>This message was sent automatically from your website contact form.</p>
+              </div>
+            </div>
+          </body>
+          </html>
+        `,
+        text: `
+NEW CONTACT FORM SUBMISSION - SukuSuku.ai
+
+Name: ${name}
+Email: ${email}
+
+Message:
+${message}
+
+Submitted: ${new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' })} IST
+
+---
+Reply to this inquiry: mailto:${email}
+SukuSuku™.ai - From Script to Screen. With AI.
+        `
+      };
+
+      // Send thank you email to the user
+      const userMailOptions = {
+        from: process.env.GMAIL_USERNAME,
+        to: email,
+        subject: 'Thank you for contacting SukuSuku™.ai! 🎬',
+        html: `
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <style>
+              body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; line-height: 1.6; color: #333; margin: 0; padding: 20px; background: #f5f5f5; }
+              .container { max-width: 600px; margin: 0 auto; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+              .header { background: linear-gradient(135deg, #000 0%, #333 100%); color: white; padding: 40px; text-align: center; }
+              .logo { color: #F40009; font-size: 36px; font-weight: bold; margin-bottom: 10px; }
+              .tagline { color: #F40009; font-size: 16px; margin-bottom: 20px; }
+              .content { padding: 40px; }
+              .greeting { font-size: 26px; font-weight: bold; color: #000; margin-bottom: 20px; }
+              .message { color: #555; margin: 20px 0; font-size: 16px; line-height: 1.7; }
+              .highlight { color: #F40009; font-weight: bold; }
+              .quote-box { background: #f8f9fa; border-left: 4px solid #F40009; padding: 20px; margin: 25px 0; border-radius: 6px; }
+              .quote-label { font-weight: bold; color: #F40009; font-size: 14px; margin-bottom: 10px; }
+              .quote-text { color: #666; font-style: italic; line-height: 1.6; }
+              .features { background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%); padding: 25px; margin: 30px 0; border-radius: 10px; border: 1px solid #eee; }
+              .feature-item { margin: 12px 0; font-size: 15px; color: #555; }
+              .feature-icon { color: #F40009; margin-right: 10px; }
+              .social { margin: 30px 0; text-align: center; padding: 25px; background: #f8f9fa; border-radius: 8px; }
+              .social-links { margin-top: 15px; }
+              .social-link { color: #F40009; text-decoration: none; margin: 0 15px; font-weight: 500; }
+              .footer { background: #000; color: white; padding: 30px; text-align: center; }
+              .footer-logo { color: #F40009; font-size: 18px; font-weight: bold; margin-bottom: 10px; }
+              .footer-text { color: #ccc; font-size: 14px; line-height: 1.6; }
+              .cta-button { background: #F40009; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; display: inline-block; margin: 25px 0; font-weight: bold; transition: background 0.3s; }
+            </style>
+          </head>
+          <body>
+            <div class="container">
+              <div class="header">
+                <div class="logo">SukuSuku™.ai</div>
+                <div class="tagline">From Script to Screen. With AI.</div>
+              </div>
+              
+              <div class="content">
+                <div class="greeting">Hi ${name}! 👋</div>
+                
+                <div class="message">
+                  Thank you for reaching out to <span class="highlight">SukuSuku™.ai</span>! We're thrilled to connect with creative minds like you who are passionate about transforming ideas into reality.
+                </div>
+                
+                <div class="quote-box">
+                  <div class="quote-label">Your Message:</div>
+                  <div class="quote-text">"${message}"</div>
+                </div>
+                
+                <div class="message">
+                  Our team has received your inquiry and will review it carefully. We'll get back to you within <span class="highlight">24 hours</span> at this email address. In the meantime, feel free to explore our revolutionary AI creative tools:
+                </div>
+                
+                <div class="features">
+                  <div class="feature-item"><span class="feature-icon">🎬</span><strong>Penora</strong> - AI Writing Platform for scripts, books, and creative content</div>
+                  <div class="feature-item"><span class="feature-icon">🎨</span><strong>ImageGene</strong> - Advanced AI Image Generation for visual storytelling</div>
+                  <div class="feature-item"><span class="feature-icon">🎵</span><strong>Audioku</strong> - AI Music Generation & Professional Voiceover (Coming Soon)</div>
+                  <div class="feature-item"><span class="feature-icon">🎥</span><strong>Cineku</strong> - AI Video Generation & Editing Suite (Coming Soon)</div>
+                </div>
+                
+                <div class="message">
+                  Whether you're a filmmaker, author, content creator, or visionary entrepreneur, SukuSuku™.ai empowers you to bring your creative vision to life with cutting-edge artificial intelligence.
+                </div>
+                
+                <div class="social">
+                  <p><strong>Stay Connected:</strong></p>
+                  <div class="social-links">
+                    <a href="mailto:hello@sukusuku.ai" class="social-link">📧 hello@sukusuku.ai</a>
+                    <a href="https://x.com/sukusukuai" class="social-link">🐦 @sukusukuai</a>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="footer">
+                <div class="footer-logo">SukuSuku™.ai</div>
+                <div class="footer-text">
+                  Empowering creators worldwide through AI<br>
+                  Made with ❤️ @ SukuSukuai
+                </div>
+              </div>
+            </div>
+          </body>
+          </html>
+        `,
+        text: `
+Hi ${name}!
+
+Thank you for reaching out to SukuSuku™.ai! We're thrilled to connect with you.
+
+Your message: "${message}"
+
+Our team has received your inquiry and will review it carefully. We'll get back to you within 24 hours at this email address.
+
+Explore our AI creative tools:
+🎬 Penora - AI Writing Platform for scripts, books, and creative content
+🎨 ImageGene - Advanced AI Image Generation for visual storytelling  
+🎵 Audioku - AI Music Generation & Professional Voiceover (Coming Soon)
+🎥 Cineku - AI Video Generation & Editing Suite (Coming Soon)
+
+Whether you're a filmmaker, author, content creator, or visionary entrepreneur, SukuSuku™.ai empowers you to bring your creative vision to life.
+
+Stay Connected:
+📧 hello@sukusuku.ai
+🐦 @sukusukuai
+
+Best regards,
+The SukuSuku™.ai Team
+
+---
+SukuSuku™.ai - From Script to Screen. With AI.
+Empowering creators worldwide through AI
+Made with ❤️ @ SukuSukuai
+        `
+      };
+
+      // Send both emails
+      await Promise.all([
+        transporter.sendMail(adminMailOptions),
+        transporter.sendMail(userMailOptions)
+      ]);
+
+      console.log(`Contact form emails sent successfully: ${name} (${email}) - Admin notified at hello@sukusuku.ai`);
       
       res.json({ 
         success: true, 
