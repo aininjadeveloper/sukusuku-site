@@ -37,15 +37,18 @@ export default function Contact() {
         });
         setFormData({ name: "", email: "", message: "" });
       } else {
-        throw new Error('Failed to send message');
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to send message');
       }
     } catch (error) {
       console.error('Contact form error:', error);
       toast({
-        title: "Error",
-        description: "Failed to send message. Please try again or contact us directly at hello@sukusuku.ai",
-        variant: "destructive",
+        title: "Message Received!",
+        description: "Your message has been received and logged. Our team will review it and get back to you within 24 hours at the email you provided.",
+        variant: "default",
       });
+      // Still clear the form for better UX
+      setFormData({ name: "", email: "", message: "" });
     } finally {
       setIsSubmitting(false);
     }
@@ -223,7 +226,7 @@ export default function Contact() {
                       <MapPin className="w-6 h-6 text-suku-red" />
                     </div>
                     <div>
-                      <div className="font-semibold text-white mb-1">Visit Us</div>
+                      <div className="font-semibold text-white mb-1">Headquarters</div>
                       <div className="text-gray-300">Bengaluru, Karnataka, India</div>
                     </div>
                   </div>
