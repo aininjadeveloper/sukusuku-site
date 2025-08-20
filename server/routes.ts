@@ -376,12 +376,204 @@ export async function registerRoutes(app: Express): Promise<Server> {
         exp: now + (20 * 60) // 20 minutes
       }, process.env.JWT_SECRET_KEY!);
 
-      // Redirect to Penora with correct URL format and parameters
-      const penoraUrl = "https://e1e07499-d292-4451-b55b-9647412a4052-00-3cl7v3i6gfvjy.spock.replit.dev";
+      // Primary Penora URL (updated to stable production server)
+      const penoraUrl = "https://penora-writer-developeraim.replit.app";
       const redirectUrl = `${penoraUrl}/?jwt_token=${ssoToken}&user_id=${userId}&email=${encodeURIComponent(user.email || '')}&first_name=${encodeURIComponent(user.firstName || '')}&last_name=${encodeURIComponent(user.lastName || '')}`;
       
       console.log(`SSO redirect for user ${userId} to Penora: ${redirectUrl}`);
-      res.redirect(redirectUrl);
+      
+      // Add server availability check before redirect
+      try {
+        const fetch = (await import('node-fetch')).default as any;
+        
+        // Create AbortController for timeout handling
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3000);
+        
+        try {
+          const healthResponse = await fetch(`${penoraUrl}/health`, { 
+            method: 'GET',
+            signal: controller.signal,
+            headers: { 'User-Agent': 'SukuSuku-Health-Check' }
+          });
+          clearTimeout(timeoutId);
+          
+          if (healthResponse.ok) {
+            res.redirect(redirectUrl);
+            return;
+          }
+        } catch (healthError) {
+          console.log('Health check failed, trying main URL:', healthError.message);
+        }
+        
+        clearTimeout(timeoutId);
+        
+        // If health check fails, try the main URL
+        const mainController = new AbortController();
+        const mainTimeoutId = setTimeout(() => mainController.abort(), 3000);
+        
+        try {
+          const mainResponse = await fetch(penoraUrl, { 
+            method: 'HEAD',
+            signal: mainController.signal,
+            headers: { 'User-Agent': 'SukuSuku-SSO' }
+          });
+          clearTimeout(mainTimeoutId);
+          
+          if (mainResponse.ok) {
+            res.redirect(redirectUrl);
+            return;
+          } else {
+            throw new Error('Penora server returned non-200 status');
+          }
+        } catch (mainError) {
+          clearTimeout(mainTimeoutId);
+          throw new Error('Penora server unavailable');
+        }
+      } catch (fetchError) {
+        console.error('Penora server check failed:', fetchError);
+        // Return a user-friendly error page instead of JSON
+        res.status(503).send(`
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>Penora Temporarily Unavailable - SukuSuku™.ai</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <style>
+              * { box-sizing: border-box; margin: 0; padding: 0; }
+              body { 
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, sans-serif; 
+                background: linear-gradient(135deg, #000000 0%, #111111 100%);
+                color: #ffffff; 
+                display: flex; 
+                align-items: center; 
+                justify-content: center; 
+                min-height: 100vh; 
+                text-align: center;
+                line-height: 1.6;
+              }
+              .container { 
+                max-width: 600px; 
+                padding: 2rem;
+                background: rgba(255, 255, 255, 0.05);
+                border: 1px solid rgba(244, 0, 9, 0.2);
+                border-radius: 16px;
+                backdrop-filter: blur(10px);
+              }
+              .logo { 
+                color: #F40009; 
+                font-size: 2.5rem; 
+                font-weight: 700; 
+                margin-bottom: 1rem;
+                text-shadow: 0 0 20px rgba(244, 0, 9, 0.3);
+              }
+              .status-code { 
+                color: #F40009; 
+                font-size: 4rem; 
+                font-weight: 700; 
+                margin: 1rem 0;
+                opacity: 0.9;
+              }
+              .title { 
+                font-size: 1.8rem; 
+                font-weight: 600; 
+                margin-bottom: 1.5rem;
+                color: #ffffff;
+              }
+              .message { 
+                margin: 1rem 0; 
+                color: #cccccc; 
+                font-size: 1.1rem;
+              }
+              .highlight { color: #F40009; font-weight: 600; }
+              .btn-group { margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+              .btn { 
+                background: #F40009; 
+                color: white; 
+                border: none; 
+                padding: 14px 28px; 
+                border-radius: 10px; 
+                font-size: 1rem; 
+                font-weight: 600;
+                cursor: pointer; 
+                transition: all 0.3s ease;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+              }
+              .btn:hover { 
+                background: #d4000a; 
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(244, 0, 9, 0.3);
+              }
+              .btn-secondary {
+                background: transparent;
+                border: 2px solid rgba(244, 0, 9, 0.5);
+                color: #F40009;
+              }
+              .btn-secondary:hover {
+                background: rgba(244, 0, 9, 0.1);
+                border-color: #F40009;
+                transform: translateY(-2px);
+              }
+              .support-text { 
+                margin-top: 2rem; 
+                font-size: 0.95rem; 
+                color: #888;
+                padding-top: 1.5rem;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+              }
+              .pulse { animation: pulse 2s infinite; }
+              @keyframes pulse {
+                0%, 100% { opacity: 0.8; }
+                50% { opacity: 1; }
+              }
+              @media (max-width: 600px) {
+                .container { margin: 1rem; padding: 1.5rem; }
+                .logo { font-size: 2rem; }
+                .status-code { font-size: 3rem; }
+                .title { font-size: 1.5rem; }
+                .btn-group { flex-direction: column; align-items: stretch; }
+              }
+            </style>
+          </head>
+          <body>
+            <div class="container">
+              <div class="logo pulse">SukuSuku™.ai</div>
+              <div class="status-code">503</div>
+              <h1 class="title">Penora is Temporarily Unavailable</h1>
+              
+              <div class="message">
+                Our <span class="highlight">AI Writing Platform</span> is currently experiencing high traffic 
+                or undergoing scheduled maintenance.
+              </div>
+              
+              <div class="message">
+                ✅ Your account and <span class="highlight">${user.penoraCredits || 100} credits</span> are completely safe<br>
+                ⏱️ Service typically resumes within 2-5 minutes<br>
+                🔄 We're working to restore access immediately
+              </div>
+              
+              <div class="btn-group">
+                <button class="btn" onclick="window.location.reload()">
+                  🔄 Try Again
+                </button>
+                <a href="/" class="btn btn-secondary">
+                  🏠 Back to Home
+                </a>
+              </div>
+              
+              <div class="support-text">
+                <strong>Need immediate assistance?</strong><br>
+                Contact our support team: <a href="mailto:hello@sukusuku.ai" style="color: #F40009;">hello@sukusuku.ai</a><br>
+                <small>Reference ID: ${userId} | Timestamp: ${new Date().toISOString()}</small>
+              </div>
+            </div>
+          </body>
+          </html>
+        `);
+      }
     } catch (error) {
       console.error("Error generating Penora SSO link:", error);
       res.status(500).json({ message: "Failed to generate SSO link" });
