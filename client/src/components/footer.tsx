@@ -235,7 +235,7 @@ export default function Footer() {
             <div className="flex items-center space-x-2 text-gray-300">
               <span>Made with</span>
               <Heart className="w-4 h-4 text-suku-red fill-current" />
-              <span>for creators everywhere</span>
+              <span>@ SukuSukuai</span>
             </div>
           </div>
         </div>

@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { Mail, Zap, Globe, MapPin } from "lucide-react";
+import { Mail, Zap, MapPin } from "lucide-react";
 import { SiX } from "react-icons/si";
 
 export default function Contact() {
@@ -14,15 +14,41 @@ export default function Contact() {
     email: "",
     message: ""
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for your message! We'll get back to you within 24 hours.",
-    });
-    setFormData({ name: "", email: "", message: "" });
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        toast({
+          title: "Message Sent!",
+          description: "Thank you for your message! You'll receive a confirmation email shortly. We'll get back to you within 24 hours.",
+        });
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        throw new Error('Failed to send message');
+      }
+    } catch (error) {
+      console.error('Contact form error:', error);
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again or contact us directly at hello@sukusuku.ai",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -97,9 +123,10 @@ export default function Contact() {
                 </div>
                 <Button
                   type="submit"
-                  className="w-full bg-suku-red text-white px-6 py-4 rounded-xl text-lg font-semibold hover:bg-red-700 transition-all duration-200 shadow-lg hover:shadow-xl"
+                  disabled={isSubmitting}
+                  className="w-full bg-suku-red text-white px-6 py-4 rounded-xl text-lg font-semibold hover:bg-red-700 transition-all duration-200 shadow-lg hover:shadow-xl disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Send Message
+                  {isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
               </form>
             </CardContent>
@@ -212,20 +239,6 @@ export default function Contact() {
                     <div>
                       <div className="font-semibold text-white mb-1">Response Time</div>
                       <div className="text-gray-300">Within 24 hours</div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card className="bg-suku-surface-light rounded-2xl border border-suku-border shadow-sm">
-                <CardContent className="p-6">
-                  <div className="flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-red-900/20 border border-red-500/30 rounded-xl flex items-center justify-center">
-                      <Globe className="w-6 h-6 text-suku-red" />
-                    </div>
-                    <div>
-                      <div className="font-semibold text-white mb-1">Global Reach</div>
-                      <div className="text-gray-300">Worldwide support available</div>
                     </div>
                   </div>
                 </CardContent>
