@@ -637,7 +637,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Import nodemailer for Gmail SMTP
-      const nodemailer = await import('nodemailer');
+      const nodemailer = (await import('nodemailer')).default;
       
       if (!process.env.GMAIL_USERNAME || !process.env.GMAIL_APP_PASSWORD) {
         console.error('Gmail credentials not configured');
@@ -645,7 +645,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Create Gmail transporter
-      const transporter = nodemailer.createTransporter({
+      const transporter = nodemailer.createTransport({
         service: 'gmail',
         auth: {
           user: process.env.GMAIL_USERNAME,
