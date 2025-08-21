@@ -1,4 +1,4 @@
-import logoImage from "@assets/TM1_1755576464678.png";
+import logoImage from "@assets/TM1-removebg-preview_1755751875101.png";
 
 interface LogoProps {
   className?: string;
@@ -22,9 +22,14 @@ export default function Logo({ className = "", size = "md" }: LogoProps) {
         />
       </div>
       
-      <span className="text-white font-bold text-xl tracking-tight transition-all duration-300 group-hover:text-gray-100">
-        SukuSuku<sup className="text-xs text-gray-400 ml-0.5">™</sup><span className="text-suku-red transition-colors duration-300 group-hover:text-red-400">.ai</span>
-      </span>
+      <div className="flex items-start gap-1">
+        <span className="text-white font-bold text-xl tracking-tight transition-all duration-300 group-hover:text-gray-100">
+          SukuSuku<span className="text-suku-red transition-colors duration-300 group-hover:text-red-400">.ai</span>
+        </span>
+        <sup className="text-xs font-bold text-white/90 leading-none mt-1 transition-all duration-300 group-hover:text-white">
+          ™
+        </sup>
+      </div>
     </div>
   );
 }
