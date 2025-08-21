@@ -27,14 +27,9 @@ export default function Logo({ className = "", size = "md" }: LogoProps) {
         />
       </div>
       
-      <div className="flex items-start gap-1">
-        <span className="text-white font-bold text-3xl tracking-tight transition-all duration-300 group-hover:text-gray-100">
-          SukuSuku<span className="text-suku-red transition-colors duration-300 group-hover:text-red-400">.ai</span>
-        </span>
-        <sup className="text-sm font-bold text-white/90 leading-none mt-1 transition-all duration-300 group-hover:text-white">
-          ™
-        </sup>
-      </div>
+      <span className="text-white font-bold text-3xl tracking-tight transition-all duration-300 group-hover:text-gray-100">
+        SukuSuku<sup className="text-sm font-bold text-white/90 leading-none transition-all duration-300 group-hover:text-white">™</sup><span className="text-suku-red transition-colors duration-300 group-hover:text-red-400">.ai</span>
+      </span>
     </div>
   );
 }
